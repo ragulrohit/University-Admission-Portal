@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Upload Certificates | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-3"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html" class="active"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Upload Certificates</h2><p>2 pending · 4 verified</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a></div>
+  </header>
+
+  <main class="content">
+    <div style="max-width:860px;margin-inline:auto">
+      <div class="grid grid-3 mb-24">
+        <div class="widget" data-reveal="up-fast"><div class="w-ico w-blue"><i class="fa-solid fa-folder-open"></i></div><div class="w-value"><span data-count="6">0</span></div><div class="w-label">Total Uploads</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-circle-check"></i></div><div class="w-value"><span data-count="4">0</span></div><div class="w-label">Verified</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-orange"><i class="fa-solid fa-clock"></i></div><div class="w-value"><span data-count="2">0</span></div><div class="w-label">Pending</div></div>
+      </div>
+
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-cloud-arrow-up" style="color:var(--royal)"></i> Required Documents</h3><span class="chip chip-orange">Deadline: Mar 31</span></div>
+        <div class="panel-body">
+          <div class="fgrid">
+            <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Community Certificate</b><span>OBC / SC / ST / EWS — PDF or image</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+            <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Transfer Certificate</b><span>From last institution attended</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+          </div>
+          <button class="btn btn-primary btn-block btn-magnetic mt-16" onclick="toast('Uploading documents...','info');setTimeout(()=>toast('Documents uploaded successfully','success'),1400)"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Documents</button>
+        </div>
+      </div>
+
+      <div class="panel mt-24" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-folder-tree" style="color:var(--purple)"></i> My Uploaded Files</h3><div class="tabs" data-dash-tabs><button class="tab active" data-dash-tab="all">All</button><button class="tab" data-dash-tab="verified">Verified</button><button class="tab" data-dash-tab="pending">Pending</button></div></div>
+        <div class="panel-body" style="padding-top:6px">
+          <div data-dash-panel id="all">
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>10th_Marksheet.pdf</b><span>1.2 MB · Feb 02</span></div><span class="chip chip-green" style="margin-left:auto">Verified</span><button class="btn-icon green"><i class="fa-solid fa-download"></i></button></div>
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>12th_Marksheet.pdf</b><span>1.1 MB · Feb 02</span></div><span class="chip chip-green" style="margin-left:auto">Verified</span><button class="btn-icon green"><i class="fa-solid fa-download"></i></button></div>
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-image"></i></span><div><b>Sports_Certificate.jpg</b><span>380 KB · Feb 08</span></div><span class="chip chip-green" style="margin-left:auto">Verified</span><button class="btn-icon green"><i class="fa-solid fa-download"></i></button></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-file-circle-xmark"></i></span><div><b>Community_Certificate.pdf</b><span>Not uploaded yet</span></div><span class="chip chip-orange" style="margin-left:auto">Pending</span><button class="btn-icon red"><i class="fa-solid fa-upload"></i></button></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-file-circle-xmark"></i></span><div><b>Transfer_Certificate.pdf</b><span>Not uploaded yet</span></div><span class="chip chip-orange" style="margin-left:auto">Pending</span><button class="btn-icon red"><i class="fa-solid fa-upload"></i></button></div>
+          </div>
+          <div data-dash-panel id="verified" class="hidden">
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>10th_Marksheet.pdf</b><span>Verified by Admissions Cell</span></div><span class="chip chip-green" style="margin-left:auto">✓</span></div>
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>12th_Marksheet.pdf</b><span>Verified by Admissions Cell</span></div><span class="chip chip-green" style="margin-left:auto">✓</span></div>
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-image"></i></span><div><b>Sports_Certificate.jpg</b><span>Verified · Sports Cell</span></div><span class="chip chip-green" style="margin-left:auto">✓</span></div>
+          </div>
+          <div data-dash-panel id="pending" class="hidden">
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-hourglass-half"></i></span><div><b>Community Certificate</b><span>Upload before Mar 31</span></div><span class="chip chip-orange" style="margin-left:auto">Pending</span></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-hourglass-half"></i></span><div><b>Transfer Certificate</b><span>Upload before Mar 31</span></div><span class="chip chip-orange" style="margin-left:auto">Pending</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

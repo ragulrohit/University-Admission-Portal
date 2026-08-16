@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Management | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html" class="active"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Student Management</h2><p>12,710 applicants · 6,402 registered</p></div>
+    <div class="tb-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search by name / ID / course..." oninput="filterTable(this,'student-mgmt')" /></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><button class="btn btn-sm btn-primary" onclick="toast('New student record created','success')"><i class="fa-solid fa-user-plus"></i> Add Student</button></div>
+  </header>
+
+  <main class="content">
+    <div class="widgets">
+      <div class="widget" data-reveal="up-fast"><div class="w-ico w-blue"><i class="fa-solid fa-users"></i></div><div class="w-value"><span data-count="6402">0</span></div><div class="w-label">Registered</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-purple"><i class="fa-solid fa-file-pen"></i></div><div class="w-value"><span data-count="3712">0</span></div><div class="w-label">Forms Completed</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-cyan"><i class="fa-solid fa-check-double"></i></div><div class="w-value"><span data-count="1580">0</span></div><div class="w-label">Fees Paid</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.18s"><div class="w-ico w-orange"><i class="fa-solid fa-user-graduate"></i></div><div class="w-value"><span data-count="342">0</span></div><div class="w-label">Admitted</div></div>
+    </div>
+
+    <div class="panel" data-reveal>
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-table" style="color:var(--purple)"></i> All Students</h3>
+        <div class="flex" style="gap:8px;flex-wrap:wrap">
+          <div class="tabs" data-dash-tabs><button class="tab active" data-dash-tab="all-s">All</button><button class="tab" data-dash-tab="pending-s">Pending</button><button class="tab" data-dash-tab="approved-s">Approved</button></div>
+          <button class="btn btn-sm btn-glass" onclick="exportCSV('student-mgmt','students')"><i class="fa-solid fa-file-excel"></i> Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="student-mgmt">
+          <thead><tr><th>Name</th><th>ID</th><th>Course</th><th>Category</th><th>12th %</th><th>Status</th><th></th></tr></thead>
+          <tbody data-dash-panel id="all-s">
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px">A</div><div><b>Arjun Sharma</b><div class="text-xs text-muted">arjun.s@gmail.com</div></div></div></td><td>UNV-045812</td><td>B.Tech CSE</td><td>OBC</td><td>95.2%</td><td><span class="status st-review">Review</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="toast('Edit mode opened','info')"><i class="fa-solid fa-pen"></i></button><button class="btn-icon red" onclick="toast('Removed from list','warn')"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#06b6d4)">P</div><div><b>Priya Nair</b><div class="text-xs text-muted">priya.n@gmail.com</div></div></div></td><td>UNV-046120</td><td>MBBS</td><td>General</td><td>97.1%</td><td><span class="status st-approved">Approved</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="toast('Edit mode opened','info')"><i class="fa-solid fa-pen"></i></button><button class="btn-icon red" onclick="toast('Removed from list','warn')"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f97316,#f43f5e)">R</div><div><b>Rahul Verma</b><div class="text-xs text-muted">rahul.v@gmail.com</div></div></div></td><td>UNV-046204</td><td>BA-LLB</td><td>SC</td><td>91.8%</td><td><span class="status st-submitted">Submitted</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="toast('Edit mode opened','info')"><i class="fa-solid fa-pen"></i></button><button class="btn-icon red" onclick="toast('Removed from list','warn')"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#06b6d4,#0891b2)">S</div><div><b>Ananya Das</b><div class="text-xs text-muted">ananya.d@gmail.com</div></div></div></td><td>UNV-046315</td><td>B.Sc Sports</td><td>EWS</td><td>88.4%</td><td><span class="status st-confirmed">Confirmed</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="toast('Edit mode opened','info')"><i class="fa-solid fa-pen"></i></button><button class="btn-icon red" onclick="toast('Removed from list','warn')"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#10b981,#34d399)">K</div><div><b>Kabir Khan</b><div class="text-xs text-muted">kabir.k@gmail.com</div></div></div></td><td>UNV-046402</td><td>BBA</td><td>OBC</td><td>93.0%</td><td><span class="status st-verified">Verified</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="toast('Edit mode opened','info')"><i class="fa-solid fa-pen"></i></button><button class="btn-icon red" onclick="toast('Removed from list','warn')"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+          </tbody>
+          <tbody data-dash-panel id="pending-s" class="hidden">
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px">A</div><div><b>Arjun Sharma</b><div class="text-xs text-muted">UNV-045812</div></div></div></td><td>UNV-045812</td><td>B.Tech CSE</td><td>OBC</td><td>95.2%</td><td><span class="status st-review">Review</span></td><td><div class="t-actions"><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f97316,#f43f5e)">R</div><div><b>Rahul Verma</b><div class="text-xs text-muted">UNV-046204</div></div></div></td><td>UNV-046204</td><td>BA-LLB</td><td>SC</td><td>91.8%</td><td><span class="status st-submitted">Submitted</span></td><td><div class="t-actions"><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+          </tbody>
+          <tbody data-dash-panel id="approved-s" class="hidden">
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#06b6d4)">P</div><div><b>Priya Nair</b><div class="text-xs text-muted">UNV-046120</div></div></div></td><td>UNV-046120</td><td>MBBS</td><td>General</td><td>97.1%</td><td><span class="status st-approved">Approved</span></td><td></td></tr>
+            <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#06b6d4,#0891b2)">S</div><div><b>Ananya Das</b><div class="text-xs text-muted">UNV-046315</div></div></div></td><td>UNV-046315</td><td>B.Sc Sports</td><td>EWS</td><td>88.4%</td><td><span class="status st-confirmed">Confirmed</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination mt-24" data-pagination style="padding:0 0 18px">
+        <button class="page-btn active" onclick="paginate(this)">1</button><button class="page-btn" onclick="paginate(this)">2</button><button class="page-btn" onclick="paginate(this)">3</button><button class="page-btn" onclick="paginate(this)">4</button><button class="page-btn" onclick="paginate(this)">5</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

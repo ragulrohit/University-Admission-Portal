@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="loader-screen" id="page-loader"><div><div class="loader-ring"><div class="loader-logo"><img src="images/Stackly_logo.png" alt="logo" style="width:34px;height:34px;border-radius:8px;background:#fff;padding:3px"/></div></div><div class="loader-text">LOADING CAMPUS</div></div></div>
+<div class="page-transition" id="page-transition"></div>
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-2"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+
+<header class="site-header"><div class="container nav">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="programs.html">Programs</a><a href="departments.html">Departments</a><a href="scholarships.html">Scholarships</a><a href="campus.html" class="active">Campus</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="student-login.html" class="btn btn-ghost btn-login-hide"><i class="fa-solid fa-user-graduate"></i> Student</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+<div class="drawer-backdrop"></div>
+<div class="nav-drawer">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="programs.html"><i class="fa-solid fa-book-open"></i> Programs</a><a href="departments.html"><i class="fa-solid fa-building-columns"></i> Departments</a><a href="scholarships.html"><i class="fa-solid fa-medal"></i> Scholarships</a><a href="campus.html"><i class="fa-solid fa-city"></i> Campus</a><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a>
+  <div style="height:10px"></div>
+  <a href="student-login.html"><i class="fa-solid fa-user-graduate"></i> Student Login</a>
+</div>
+
+<section class="page-hero">
+  <div class="ornament orn-1"></div><div class="ornament orn-2"></div><div class="ornament orn-3"></div>
+  <div class="container">
+    <div class="breadcrumb" data-reveal><a href="index.html">Home</a> <i class="fa-solid fa-angle-right"></i> <span>Campus</span></div>
+    <h1 data-reveal="up-fast">A 320-Acre <span class="grad-text">Smart Campus</span></h1>
+    <p data-reveal="up-fast" style="transition-delay:.08s">Green energy, gigabit Wi-Fi, world-class facilities and 24×7 safety — everything you need to thrive.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center;gap:36px">
+      <div class="campus-media tilt" data-reveal="left">
+        <img src="https://picsum.photos/seed/campus-main/900/560" alt="University campus" loading="lazy" />
+        <div class="cm-cap"><h3>Main Academic Quad</h3><p>Central plaza with 12 academic blocks &amp; green spaces</p></div>
+      </div>
+      <div data-reveal="right">
+        <span class="eyebrow" style="display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:var(--r-pill);background:rgba(124,58,237,.1);color:var(--purple);font-weight:800;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Campus Life</span>
+        <h2 style="margin-bottom:14px">Everything Within <span class="grad-text">Reach</span></h2>
+        <p style="margin-bottom:20px">Our integrated campus is designed around the student experience — learn, research, compete and connect without ever leaving campus.</p>
+        <div class="grid grid-2" style="gap:12px">
+          <div class="amenity-chip"><i class="fa-solid fa-book-open-reader"></i> Central Library — 2M+ books</div>
+          <div class="amenity-chip"><i class="fa-solid fa-microchip"></i> 40 Smart Labs</div>
+          <div class="amenity-chip"><i class="fa-solid fa-dumbbell"></i> Olympic Sports Complex</div>
+          <div class="amenity-chip"><i class="fa-solid fa-wifi"></i> Gigabit Wi-Fi</div>
+          <div class="amenity-chip"><i class="fa-solid fa-hotel"></i> 9000-Bed Hostels</div>
+          <div class="amenity-chip"><i class="fa-solid fa-utensils"></i> 5 Food Courts</div>
+          <div class="amenity-chip"><i class="fa-solid fa-hospital"></i> 24×7 Medical Centre</div>
+          <div class="amenity-chip"><i class="fa-solid fa-bus"></i> 40+ City Bus Routes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section facilities-section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head" data-reveal><span class="eyebrow">Facilities</span><h2>Built For <span class="grad-text">Every Learner</span></h2></div>
+    <div class="grid grid-2 campus-facilities">
+      <div class="campus-media tilt" data-reveal="left"><img src="https://picsum.photos/seed/campus-lib/900/560" alt="Library" loading="lazy" /><div class="cm-cap"><h3>Knowledge Centre</h3><p>Open 24×7 · Silent zones · 2M+ books &amp; 400k e-journals</p></div></div>
+      <div class="campus-media tilt" data-reveal="right" style="transition-delay:.08s"><img src="https://picsum.photos/seed/campus-lab/900/560" alt="Computer lab" loading="lazy" /><div class="cm-cap"><h3>Innovation &amp; Startup Hub</h3><p>Incubation funding · Maker spaces · 40-GPU AI lab</p></div></div>
+      <div class="campus-media tilt" data-reveal="left"><img src="https://picsum.photos/seed/campus-sports/900/560" alt="Sports" loading="lazy" /><div class="cm-cap"><h3>Olympic Sports Complex</h3><p>Swimming, athletics, cricket, football &amp; indoor arenas</p></div></div>
+      <div class="campus-media tilt" data-reveal="right" style="transition-delay:.08s"><img src="https://picsum.photos/seed/campus-hostel/900/560" alt="Hostel" loading="lazy" /><div class="cm-cap"><h3>Residential Life</h3><p>9000 smart hostel beds · AC rooms · 24×7 security</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:18px"><img src="images/Stackly_logo.png" alt="Logo" style="background:#fff;border-radius:12px;padding:4px"/><div class="brand-name" style="color:#fff">UNIVERSE<br/><span style="color:#a78bfa">Admission Portal</span></div></div>
+        <p style="color:#a7b3d0;font-size:.92rem">A premium gateway to world-class education. Admissions 2026 open across 120+ programs and 45 departments.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li><li><a href="programs.html"><i class="fa-solid fa-angle-right"></i> Programs</a></li><li><a href="departments.html"><i class="fa-solid fa-angle-right"></i> Departments</a></li><li><a href="scholarships.html"><i class="fa-solid fa-angle-right"></i> Scholarships</a></li><li><a href="gallery.html"><i class="fa-solid fa-angle-right"></i> Gallery</a></li>
+      </ul></div>
+      <div><h4>Admissions</h4><ul>
+        <li><a href="student-register.html"><i class="fa-solid fa-angle-right"></i> Apply Online</a></li><li><a href="student-login.html"><i class="fa-solid fa-angle-right"></i> Student Login</a></li><li><a href="admin-login.html"><i class="fa-solid fa-angle-right"></i> Admin Login</a></li><li><a href="application-status.html"><i class="fa-solid fa-angle-right"></i> Track Application</a></li><li><a href="campus.html"><i class="fa-solid fa-angle-right"></i> Campus Tour</a></li>
+      </ul></div>
+      <div class="footer-news"><h4>Admission Updates</h4><p style="color:#a7b3d0;font-size:.9rem;margin-bottom:14px">Get 2026 deadlines, exam dates &amp; results straight to your inbox.</p>
+        <input type="email" placeholder="Your email address" id="footer-email" />
+        <button class="btn btn-primary btn-block" onclick="document.getElementById('footer-email').value ? toast('Subscribed! Check your inbox for updates.','success') : toast('Please enter an email first.','warn')"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bottom flex-between"><span>© 2026 Universe University. All rights reserved.</span><span>Admissions Helpline: <a href="tel:+911800112233" style="color:#a78bfa">1800-112-233</a></span></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

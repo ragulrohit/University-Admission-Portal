@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Department Management | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-2"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html" class="active"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Department Management</h2><p>45 departments · 980 faculty</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><button class="btn btn-sm btn-primary" onclick="toast('New department created','success')"><i class="fa-solid fa-plus"></i> Add Department</button></div>
+  </header>
+
+  <main class="content">
+    <div class="widgets">
+      <div class="widget" data-reveal="up-fast"><div class="w-ico w-blue"><i class="fa-solid fa-building-columns"></i></div><div class="w-value"><span data-count="45">0</span></div><div class="w-label">Departments</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-purple"><i class="fa-solid fa-chalkboard-user"></i></div><div class="w-value"><span data-count="980">0</span></div><div class="w-label">Faculty</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-cyan"><i class="fa-solid fa-person-chalkboard"></i></div><div class="w-value"><span data-count="11250">0</span></div><div class="w-label">Seats Offered</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.18s"><div class="w-ico w-orange"><i class="fa-solid fa-users"></i></div><div class="w-value"><span data-count="8420">0</span></div><div class="w-label">Seats Filled</div></div>
+    </div>
+
+    <div class="grid grid-4" style="gap:16px">
+      <div class="glass-card dept-card card-hover card-glow" data-reveal="up-fast"><div class="dept-ico" style="width:60px;height:60px;font-size:1.4rem"><i class="fa-solid fa-computer"></i></div><h3 style="font-size:1rem">CSE</h3><p class="text-xs">Seats 240 · Filled 211</p><div class="progress sm mt-16"><div class="bar" style="width:88%"></div></div><div class="chip chip-green mt-16" style="font-size:.7rem">88% full</div></div>
+      <div class="glass-card dept-card card-hover card-glow" data-reveal="up-fast" style="transition-delay:.05s"><div class="dept-ico" style="width:60px;height:60px;font-size:1.4rem;background:linear-gradient(135deg,#7c3aed,#06b6d4)"><i class="fa-solid fa-heart-pulse"></i></div><h3 style="font-size:1rem">Medicine</h3><p class="text-xs">Seats 200 · Filled 128</p><div class="progress sm mt-16"><div class="bar" style="width:64%"></div></div><div class="chip chip-cyan mt-16" style="font-size:.7rem">64% full</div></div>
+      <div class="glass-card dept-card card-hover card-glow" data-reveal="up-fast" style="transition-delay:.1s"><div class="dept-ico" style="width:60px;height:60px;font-size:1.4rem;background:linear-gradient(135deg,#06b6d4,#0891b2)"><i class="fa-solid fa-scale-balanced"></i></div><h3 style="font-size:1rem">Management</h3><p class="text-xs">Seats 360 · Filled 256</p><div class="progress sm mt-16"><div class="bar cyan" style="width:71%"></div></div><div class="chip chip-blue mt-16" style="font-size:.7rem">71% full</div></div>
+      <div class="glass-card dept-card card-hover card-glow" data-reveal="up-fast" style="transition-delay:.15s"><div class="dept-ico" style="width:60px;height:60px;font-size:1.4rem;background:linear-gradient(135deg,#f97316,#f43f5e)"><i class="fa-solid fa-brain"></i></div><h3 style="font-size:1rem">Sciences</h3><p class="text-xs">Seats 300 · Filled 156</p><div class="progress sm mt-16"><div class="bar warm" style="width:52%"></div></div><div class="chip chip-orange mt-16" style="font-size:.7rem">52% full</div></div>
+    </div>
+
+    <div class="panel mt-24" data-reveal>
+      <div class="panel-head"><h3><i class="fa-solid fa-table-cells-large" style="color:var(--purple)"></i> All Departments</h3></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Department</th><th>Head</th><th>Programs</th><th>Seats</th><th>Filled</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b><i class="fa-solid fa-computer" style="color:var(--royal);margin-right:8px"></i>Computer Science &amp; Engg.</b></td><td>Dr. S. Raman</td><td>8</td><td>240</td><td>211</td><td><span class="chip chip-green">Active</span></td></tr>
+            <tr><td><b><i class="fa-solid fa-heart-pulse" style="color:var(--purple);margin-right:8px"></i>Medicine</b></td><td>Dr. A. Krishnan</td><td>6</td><td>200</td><td>128</td><td><span class="chip chip-green">Active</span></td></tr>
+            <tr><td><b><i class="fa-solid fa-scale-balanced" style="color:var(--cyan-deep);margin-right:8px"></i>Management Studies</b></td><td>Prof. L. Menon</td><td>10</td><td>360</td><td>256</td><td><span class="chip chip-green">Active</span></td></tr>
+            <tr><td><b><i class="fa-solid fa-brain" style="color:var(--orange);margin-right:8px"></i>Sciences</b></td><td>Dr. P. Deshpande</td><td>12</td><td>300</td><td>156</td><td><span class="chip chip-green">Active</span></td></tr>
+            <tr><td><b><i class="fa-solid fa-landmark" style="color:#10b981;margin-right:8px"></i>Law</b></td><td>Prof. R. Narayanan</td><td>3</td><td>160</td><td>98</td><td><span class="chip chip-orange">Review</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-2"></div><div class="bg-blob blob-3"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html" class="active"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Admin Overview</h2><p>Admission cycle 2026 · Live</p></div>
+    <div class="tb-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search students, applications..." oninput="filterTable(this,'students-table')" /></div>
+    <div class="tb-actions">
+      <button class="icon-btn" data-theme-toggle title="Dark/Light"><i class="fa-solid fa-moon"></i></button>
+      <a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">7</span></a>
+      <div class="dd" data-dropdown>
+        <button class="icon-btn profile-initials" style="width:46px;height:46px;padding:0;overflow:hidden" aria-label="Account"><span data-user-initials>AD</span></button>
+        <div class="dd-menu">
+          <div class="dd-head"><b data-user-name>Administrator</b><span data-user-email>admin@universe.edu</span></div>
+          <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+          <button data-theme-toggle><i class="fa-solid fa-circle-half-stroke"></i> Dark / Light Mode</button>
+          <button data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- Widgets -->
+    <div class="widgets">
+      <div class="widget" data-reveal="up-fast"><i class="fa-solid fa-user-graduate w-bg"></i>
+        <div class="w-ico w-blue"><i class="fa-solid fa-users"></i></div><div class="w-value"><span data-count="12710">0</span></div><div class="w-label">Total Applications</div>
+        <span class="w-trend chip-green"><i class="fa-solid fa-arrow-up"></i> +18% vs last year</span></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><i class="fa-solid fa-hourglass-half w-bg"></i>
+        <div class="w-ico w-purple"><i class="fa-solid fa-user-clock"></i></div><div class="w-value"><span data-count="12">0</span></div><div class="w-label">Pending Approvals</div>
+        <span class="w-trend chip-orange">Needs action</span></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><i class="fa-solid fa-circle-check w-bg"></i>
+        <div class="w-ico w-cyan"><i class="fa-solid fa-file-circle-check"></i></div><div class="w-value"><span data-count="89">0</span>%</div><div class="w-label">Doc Verification Rate</div>
+        <span class="w-trend chip-green">Healthy</span></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.18s"><i class="fa-solid fa-money-bill-wave w-bg"></i>
+        <div class="w-ico w-orange"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="w-value">₹<span data-count="4.2">0</span>Cr</div><div class="w-label">Fees Collected</div>
+        <span class="w-trend chip-green"><i class="fa-solid fa-arrow-up"></i> 96% paid</span></div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="dash-grid">
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-line" style="color:var(--royal)"></i> Admissions Trend</h3><div class="flex" style="gap:8px"><button class="btn btn-sm btn-ghost" onclick="toast('Weekly view selected','info')">Week</button><button class="btn btn-sm btn-primary">Month</button></div></div>
+        <div class="panel-body">
+          <div class="bar-chart" data-bars>
+            <div class="bar-col"><span class="bar-val" data-bar="55" data-count="320">0</span><div class="bar"></div><span class="bar-label">Mon</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="78" data-count="460">0</span><div class="bar"></div><span class="bar-label">Tue</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="62" data-count="370">0</span><div class="bar"></div><span class="bar-label">Wed</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="94" data-count="560">0</span><div class="bar"></div><span class="bar-label">Thu</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="70" data-count="415">0</span><div class="bar"></div><span class="bar-label">Fri</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="40" data-count="240">0</span><div class="bar"></div><span class="bar-label">Sat</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="85" data-count="510">0</span><div class="bar"></div><span class="bar-label">Sun</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--purple)"></i> Applications by Program</h3></div>
+        <div class="panel-body">
+          <div class="hbar"><span class="hb-label"><i class="fa-solid fa-computer" style="color:var(--royal);margin-right:5px"></i> B.Tech CSE</span><div class="progress sm"><div class="bar" style="width:92%"></div></div><span class="hb-val">3.2k</span></div>
+          <div class="hbar"><span class="hb-label"><i class="fa-solid fa-heart-pulse" style="color:var(--purple);margin-right:5px"></i> MBBS</span><div class="progress sm"><div class="bar" style="width:78%"></div></div><span class="hb-val">2.7k</span></div>
+          <div class="hbar"><span class="hb-label"><i class="fa-solid fa-scale-balanced" style="color:var(--cyan-deep);margin-right:5px"></i> BBA</span><div class="progress sm"><div class="bar cyan" style="width:64%"></div></div><span class="hb-val">2.2k</span></div>
+          <div class="hbar"><span class="hb-label"><i class="fa-solid fa-brain" style="color:var(--orange);margin-right:5px"></i> BA-LLB</span><div class="progress sm"><div class="bar warm" style="width:47%"></div></div><span class="hb-val">1.6k</span></div>
+          <div class="hbar"><span class="hb-label"><i class="fa-solid fa-flask" style="color:#10b981;margin-right:5px"></i> Others</span><div class="progress sm"><div class="bar green" style="width:70%"></div></div><span class="hb-val">2.4k</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent applications table -->
+    <div class="panel" data-reveal>
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-users" style="color:var(--cyan-deep)"></i> Recent Applications</h3>
+        <div class="flex" style="gap:8px">
+          <button class="btn btn-sm btn-glass" onclick="exportCSV('students-table','applications')"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
+          <button class="btn btn-sm btn-primary" onclick="exportPDF('admission-report')"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="students-table">
+          <thead><tr><th>Applicant</th><th>Course</th><th>Category</th><th>Date</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr data-row-modal="student-modal"><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px">A</div><div><b>Arjun Sharma</b><div class="text-xs text-muted">UNV-045812</div></div></div></td><td>B.Tech CSE</td><td>OBC</td><td>Feb 02</td><td><span class="chip chip-green">Paid</span></td><td><span class="status st-review">Review</span></td><td><div class="t-actions"><button class="btn-icon"><i class="fa-solid fa-eye"></i></button><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+            <tr data-row-modal="student-modal"><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#06b6d4)">P</div><div><b>Priya Nair</b><div class="text-xs text-muted">UNV-046120</div></div></div></td><td>MBBS</td><td>General</td><td>Feb 06</td><td><span class="chip chip-green">Paid</span></td><td><span class="status st-verified">Verified</span></td><td><div class="t-actions"><button class="btn-icon"><i class="fa-solid fa-eye"></i></button><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+            <tr data-row-modal="student-modal"><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f97316,#f43f5e)">R</div><div><b>Rahul Verma</b><div class="text-xs text-muted">UNV-046204</div></div></div></td><td>BA-LLB</td><td>SC</td><td>Feb 09</td><td><span class="chip chip-orange">Due</span></td><td><span class="status st-submitted">Submitted</span></td><td><div class="t-actions"><button class="btn-icon"><i class="fa-solid fa-eye"></i></button><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+            <tr data-row-modal="student-modal"><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#06b6d4,#0891b2)">S</div><div><b>Ananya Das</b><div class="text-xs text-muted">UNV-046315</div></div></div></td><td>B.Sc Sports</td><td>EWS</td><td>Feb 11</td><td><span class="chip chip-green">Paid</span></td><td><span class="status st-approved">Approved</span></td><td><div class="t-actions"><button class="btn-icon"><i class="fa-solid fa-eye"></i></button><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+            <tr data-row-modal="student-modal"><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#10b981,#34d399)">K</div><div><b>Kabir Khan</b><div class="text-xs text-muted">UNV-046402</div></div></div></td><td>BBA</td><td>OBC</td><td>Feb 14</td><td><span class="chip chip-green">Paid</span></td><td><span class="status st-confirmed">Confirmed</span></td><td><div class="t-actions"><button class="btn-icon"><i class="fa-solid fa-eye"></i></button><button class="btn-icon green"><i class="fa-solid fa-check"></i></button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Student detail modal -->
+<div class="modal" id="student-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <h3 style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div class="avatar avatar-lg" style="width:56px;height:56px">A</div> Arjun Sharma <span class="status st-review">Under Review</span></h3>
+    <div class="fgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:.9rem">
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">Application</span><b style="margin-left:auto">UNV-2026-045812</b></div>
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">Course</span><b style="margin-left:auto">B.Tech CSE</b></div>
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">12th %</span><b style="margin-left:auto">95.2%</b></div>
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">Category</span><b style="margin-left:auto">OBC</b></div>
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">Sports</span><b style="margin-left:auto">Swimming - National</b></div>
+      <div class="list-row" style="border:none;padding:8px 0"><span class="text-muted">Fee</span><b style="margin-left:auto;color:#059669">Paid ₹3,300</b></div>
+    </div>
+    <div class="flex mt-24" style="gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-magnetic" onclick="toast('Application approved ✓','success');closeModal('student-modal');document.body.classList.remove('modal-open')"><i class="fa-solid fa-check"></i> Approve</button>
+      <button class="btn btn-glass" onclick="toast('Request sent for more information','info');closeModal('student-modal')"><i class="fa-solid fa-comments"></i> Request Info</button>
+      <button class="btn btn-ghost" style="color:#e11d48" onclick="toast('Application rejected — remark added','error');closeModal('student-modal')"><i class="fa-solid fa-xmark"></i> Reject</button>
+    </div>
+    <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

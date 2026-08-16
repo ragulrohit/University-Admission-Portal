@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fee Verification | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-2"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html" class="active"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Fee Verification</h2><p>Automated payment reconciliation</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><button class="btn btn-sm btn-primary" onclick="toast('Reconciliation run complete — 0 discrepancies','success')"><i class="fa-solid fa-arrows-rotate"></i> Reconcile Now</button></div>
+  </header>
+
+  <main class="content">
+    <div style="max-width:980px;margin-inline:auto">
+      <div class="grid grid-3 mb-24">
+        <div class="widget" data-reveal="up-fast"><div class="w-ico w-cyan"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="w-value">₹<span data-count="4.2">0</span>Cr</div><div class="w-label">Collected</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-purple"><i class="fa-solid fa-wallet"></i></div><div class="w-value">₹<span data-count="18">0</span>L</div><div class="w-label">Pending</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-circle-check"></i></div><div class="w-value">96%</div><div class="w-label">Collection Rate</div></div>
+      </div>
+
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-receipt" style="color:var(--orange)"></i> Recent Transactions</h3><button class="btn btn-sm btn-glass" onclick="exportCSV('fee-table','fees')"><i class="fa-solid fa-file-excel"></i> Export</button></div>
+        <div class="table-wrap">
+          <table class="data" id="fee-table">
+            <thead><tr><th>TXN ID</th><th>Student</th><th>Method</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>TXN-9F2K47AL</b></td><td>Arjun Sharma <span class="text-xs text-muted">· UNV-045812</span></td><td><i class="fa-solid fa-mobile-screen-button" style="color:var(--purple)"></i> UPI</td><td>₹3,300</td><td>Mar 08</td><td><span class="status st-approved">Settled</span></td></tr>
+              <tr><td><b>TXN-9G1B33MC</b></td><td>Priya Nair <span class="text-xs text-muted">· UNV-046120</span></td><td><i class="fa-solid fa-credit-card" style="color:var(--royal)"></i> Credit Card</td><td>₹3,300</td><td>Mar 09</td><td><span class="status st-approved">Settled</span></td></tr>
+              <tr><td><b>TXN-9H2D55NP</b></td><td>Rahul Verma <span class="text-xs text-muted">· UNV-046204</span></td><td><i class="fa-solid fa-building-columns" style="color:var(--cyan-deep)"></i> Net Banking</td><td>₹2,500</td><td>Mar 10</td><td><span class="status st-pending">Reconciling</span></td></tr>
+              <tr><td><b>TXN-9I8C22QR</b></td><td>Ananya Das <span class="text-xs text-muted">· UNV-046315</span></td><td><i class="fa-solid fa-wallet" style="color:var(--orange)"></i> Wallet</td><td>₹3,300</td><td>Mar 11</td><td><span class="status st-approved">Settled</span></td></tr>
+              <tr><td><b>TXN-9J1E77XS</b></td><td>Kabir Khan <span class="text-xs text-muted">· UNV-046402</span></td><td><i class="fa-solid fa-mobile-screen-button" style="color:var(--purple)"></i> UPI</td><td>₹1,000</td><td>Mar 12</td><td><span class="status st-rejected">Mismatch</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

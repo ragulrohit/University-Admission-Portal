@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admission Form | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-3"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html" class="active"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Admission Form</h2><p>Application ID: <b style="color:var(--royal)">UNV-2026-045812</b> · <span class="autosave" id="autosave-ind"><i class="fa-solid fa-cloud-arrow-up"></i> Auto-saved</span></p></div>
+    <div class="tb-actions">
+      <button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button>
+      <a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="glass-card" style="padding:26px;max-width:1060px;margin-inline:auto">
+
+      <div class="flex-between mb-16" style="gap:12px;flex-wrap:wrap">
+        <div>
+          <h1 style="font-size:1.5rem">Admission Application <span class="grad-text">2026</span></h1>
+          <p class="text-sm" id="step-count">Step 1 of 9</p>
+        </div>
+        <span class="chip chip-green"><i class="fa-solid fa-lock"></i> Encrypted &amp; Auto-saved</span>
+      </div>
+      <div class="progress mb-24"><div class="bar" id="step-progress-bar" style="width:11%"></div></div>
+
+      <!-- Step progress -->
+      <div class="step-progress" data-reveal>
+        <div class="sp-track">
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Personal</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Academics</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Community</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Quota</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Course</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Hostel</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Parents</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Documents</span></div>
+          <div class="sp-step"><div class="sp-num"></div><span class="sp-label">Declare</span></div>
+        </div>
+      </div>
+
+      <!-- STEP 1 : Personal Information -->
+      <section class="form-section-card" data-step-name="personal">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-user"></i></div><div><h3>Personal Information</h3><p>As per government ID — this cannot be changed later</p></div></div>
+        <div class="fgrid">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" data-save="fullname" data-rule="required" placeholder="As in 10th marksheet" /><div class="msg"></div></div>
+          <div class="field"><label>Mother's Name <span class="req">*</span></label><input type="text" data-save="mother" data-rule="required" /><div class="msg"></div></div>
+          <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" data-save="dob" data-rule="required" /><div class="msg"></div></div>
+          <div class="field"><label>Gender <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="gender" data-save="gender" value="Male" data-rule="required"/><span>Male</span></label>
+              <label class="radio-chip"><input type="radio" name="gender" value="Female" data-rule="required"/><span>Female</span></label>
+              <label class="radio-chip"><input type="radio" name="gender" value="Other" data-rule="required"/><span>Other</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Nationality <span class="req">*</span></label>
+            <select data-save="nationality" data-rule="required"><option>Indian</option><option>NRI</option><option>Foreign National</option></select>
+          </div>
+          <div class="field"><label>Mobile Number <span class="req">*</span></label><input type="tel" data-save="mobile" data-rule="mobile" maxlength="10" placeholder="10-digit mobile" /><div class="msg"></div></div>
+          <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" data-save="email" data-rule="email" placeholder="you@example.com" /><div class="msg"></div></div>
+          <div class="field" style="grid-column:1/-1"><label>Permanent Address <span class="req">*</span></label><textarea data-save="address" data-rule="required" rows="3" placeholder="House No, Street, City"></textarea><div class="msg"></div></div>
+          <div class="field"><label>District <span class="req">*</span></label><input type="text" data-save="district" data-rule="required" /></div>
+          <div class="field"><label>State <span class="req">*</span></label>
+            <select data-save="state" data-rule="required"><option>Tamil Nadu</option><option>Kerala</option><option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Delhi</option><option>Other</option></select>
+          </div>
+          <div class="field"><label>PIN Code <span class="req">*</span></label><input type="text" data-save="pincode" data-rule="pincode" maxlength="6" /></div>
+        </div>
+      </section>
+
+      <!-- STEP 2 : Academic Information -->
+      <section class="form-section-card hidden" data-step-name="academic">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-book-open"></i></div><div><h3>Academic Information</h3><p>Marks as per official mark sheets</p></div></div>
+        <div class="fgrid-3">
+          <div class="field"><label>10th Board <span class="req">*</span></label><input type="text" data-save="b10" data-rule="required" placeholder="e.g. CBSE" /></div>
+          <div class="field"><label>10th Percentage <span class="req">*</span></label><input type="number" data-save="p10" data-rule="marks" min="0" max="100" placeholder="e.g. 92.4" /><div class="msg"></div></div>
+          <div class="field"><label>10th Year <span class="req">*</span></label><input type="text" data-save="y10" data-rule="year" placeholder="e.g. 2022" /><div class="msg"></div></div>
+          <div class="field"><label>12th Board <span class="req">*</span></label><input type="text" data-save="b12" data-rule="required" placeholder="e.g. CBSE" /></div>
+          <div class="field"><label>12th Percentage <span class="req">*</span></label><input type="number" data-save="p12" data-rule="marks" min="0" max="100" placeholder="e.g. 95.2" /><div class="msg"></div></div>
+          <div class="field"><label>12th Year <span class="req">*</span></label><input type="text" data-save="y12" data-rule="year" placeholder="e.g. 2024" /><div class="msg"></div></div>
+          <div class="field" style="grid-column:1/-1"><label>Stream / Group <span class="req">*</span></label>
+            <select data-save="stream" data-rule="required"><option>Science — PCM</option><option>Science — PCB</option><option>Commerce</option><option>Arts</option><option>Vocational</option></select>
+          </div>
+        </div>
+        <div class="field"><label>Have you completed UG / PG? <span class="req">*</span></label>
+          <div class="radio-chip-group">
+            <label class="radio-chip"><input type="radio" name="ug" data-save="ug" value="No"/><span>No — Applying for UG</span></label>
+            <label class="radio-chip"><input type="radio" name="ug" data-save="ug" value="Yes"/><span>Yes — Applying for PG</span></label>
+          </div>
+        </div>
+        <div class="field"><label>UG Degree (if applicable)</label><input type="text" data-save="ugdegree" placeholder="e.g. B.Sc Chemistry" /></div>
+        <div class="fgrid"><div class="field"><label>UG CGPA / %</label><input type="text" data-save="ugscore" placeholder="e.g. 8.6 / 86%" /></div>
+        <div class="field"><label>UG University</label><input type="text" data-save="uguni" placeholder="University name" /></div></div>
+      </section>
+
+      <!-- STEP 3 : Community & Reservation -->
+      <section class="form-section-card hidden" data-step-name="community">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-users"></i></div><div><h3>Community &amp; Reservation</h3><p>Government reservation categories</p></div></div>
+        <div class="fgrid">
+          <div class="field"><label>Community <span class="req">*</span></label>
+            <select data-save="community" data-rule="required"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
+          </div>
+          <div class="field"><label>Category Certificate No.</label><input type="text" data-save="catno" placeholder="Optional" /></div>
+          <div class="field" style="grid-column:1/-1"><label>Do you wish to apply under reservation? <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="reservation" data-save="reservation" value="Yes"/><span>Yes</span></label>
+              <label class="radio-chip"><input type="radio" name="reservation" value="No"/><span>No</span></label>
+            </div>
+          </div>
+          <div class="field"><label>EWS / Income Certificate No.</label><input type="text" data-save="ewsno" placeholder="Optional" /></div>
+          <div class="field"><label>Annual Family Income</label><input type="text" data-save="income" placeholder="e.g. 4,50,000" /></div>
+        </div>
+      </section>
+
+      <!-- STEP 4 : Sports Quota & Special Category -->
+      <section class="form-section-card hidden" data-step-name="quota">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-medal"></i></div><div><h3>Sports Quota &amp; Special Category</h3></div></div>
+        <div class="fgrid">
+          <div class="field"><label>Sports Quota Applicant? <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="sports" data-save="sports" value="Yes"/><span>Yes</span></label>
+              <label class="radio-chip"><input type="radio" name="sports" value="No"/><span>No</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Sport &amp; Level</label><input type="text" data-save="sport" placeholder="e.g. Swimming — National" /></div>
+          <div class="field"><label>Achievement</label><input type="text" data-save="achievement" placeholder="e.g. State gold medal 2024" /></div>
+          <div class="field" style="grid-column:1/-1"><label>Special Category <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="special" data-save="special" value="None"/><span>None</span></label>
+              <label class="radio-chip"><input type="radio" name="special" value="Defense"/><span>Defence Quota</span></label>
+              <label class="radio-chip"><input type="radio" name="special" value="Differently Abled"/><span>Differently Abled</span></label>
+              <label class="radio-chip"><input type="radio" name="special" value="Single Girl Child"/><span>Single Girl Child</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5 : Preferred Course & College -->
+      <section class="form-section-card hidden" data-step-name="course">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-building-columns"></i></div><div><h3>Preferred Course &amp; College</h3></div></div>
+        <div class="fgrid">
+          <div class="field"><label>Preferred Course <span class="req">*</span></label>
+            <select data-save="course" data-rule="required"><option>B.Tech Computer Science</option><option>B.Tech AI &amp; Data Science</option><option>B.Tech Mechanical</option><option>MBBS</option><option>BBA</option><option>B.Com (Hons)</option><option>BA-LLB</option><option>B.Sc Nursing</option><option>B.Des</option><option>B.Sc Agriculture</option></select>
+          </div>
+          <div class="field"><label>Department <span class="req">*</span></label>
+            <select data-save="dept" data-rule="required"><option>Computer Science &amp; Engineering</option><option>Artificial Intelligence</option><option>Medicine</option><option>Management Studies</option><option>Commerce</option><option>Law</option><option>Design</option><option>Agriculture</option></select>
+          </div>
+          <div class="field"><label>Preferred College <span class="req">*</span></label>
+            <select data-save="college" data-rule="required"><option>University Main Campus</option><option>City Campus — Engineering</option><option>Health Sciences Campus</option><option>Management Campus</option></select>
+          </div>
+          <div class="field"><label>Preferred Shift</label>
+            <select data-save="shift"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+          </div>
+          <div class="field" style="grid-column:1/-1"><label>Mode of Admission <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="mode" data-save="mode" value="Entrance"/><span>Entrance Exam</span></label>
+              <label class="radio-chip"><input type="radio" name="mode" value="Merit"/><span>Merit Based</span></label>
+              <label class="radio-chip"><input type="radio" name="mode" value="Management"/><span>Management Quota</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6 : Hostel & Transport -->
+      <section class="form-section-card hidden" data-step-name="hostel">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-hotel"></i></div><div><h3>Hostel &amp; Transport</h3></div></div>
+        <div class="field"><label>Hostel Required? <span class="req">*</span></label>
+          <div class="radio-chip-group">
+            <label class="radio-chip"><input type="radio" name="hostel" data-save="hostel" value="Yes"/><span>Yes — On Campus</span></label>
+            <label class="radio-chip"><input type="radio" name="hostel" value="No"/><span>No — Day Scholar</span></label>
+          </div>
+        </div>
+        <div class="fgrid">
+          <div class="field"><label>Hostel Type</label>
+            <select data-save="hosteltype"><option>AC Single Room</option><option>AC Double Sharing</option><option>Non-AC Double</option><option>Non-AC Quad</option></select>
+          </div>
+          <div class="field"><label>Transport Required? <span class="req">*</span></label>
+            <div class="radio-chip-group">
+              <label class="radio-chip"><input type="radio" name="transport" data-save="transport" value="Yes"/><span>Yes</span></label>
+              <label class="radio-chip"><input type="radio" name="transport" value="No"/><span>No</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Bus Route</label><input type="text" data-save="route" placeholder="e.g. Anna Nagar → Campus" /></div>
+          <div class="field"><label>Distance from Campus</label><input type="text" data-save="distance" placeholder="e.g. 14 km" /></div>
+        </div>
+      </section>
+
+      <!-- STEP 7 : Parent & Emergency -->
+      <section class="form-section-card hidden" data-step-name="parents">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-people-roof"></i></div><div><h3>Parent &amp; Emergency Contact</h3></div></div>
+        <div class="fgrid">
+          <div class="field"><label>Father's Name <span class="req">*</span></label><input type="text" data-save="father" data-rule="required" /></div>
+          <div class="field"><label>Father's Occupation</label><input type="text" data-save="focc" /></div>
+          <div class="field"><label>Father's Mobile <span class="req">*</span></label><input type="tel" data-save="fmobile" data-rule="mobile" maxlength="10" /></div>
+          <div class="field"><label>Mother's Mobile</label><input type="tel" data-save="mmobile" maxlength="10" /></div>
+          <div class="field"><label>Parent Email</label><input type="email" data-save="pemail" data-rule="email" /></div>
+          <div class="field"><label>Guardian Name (if different)</label><input type="text" data-save="guardian" /></div>
+          <div class="field"><label>Guardian Mobile</label><input type="tel" data-save="gmobile" maxlength="10" /></div>
+          <div class="field"><label>Emergency Contact <span class="req">*</span></label><input type="tel" data-save="emergency" data-rule="mobile" maxlength="10" placeholder="Any close relative" /></div>
+        </div>
+      </section>
+
+      <!-- STEP 8 : Upload Documents -->
+      <section class="form-section-card hidden" data-step-name="docs">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-folder-open"></i></div><div><h3>Upload Documents</h3><p>PDF / JPG / PNG — max 2MB each</p></div></div>
+        <div class="fgrid">
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>10th Marksheet</b><span>Drag &amp; drop or click to browse</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>12th Marksheet</b><span>Drag &amp; drop or click to browse</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Transfer Certificate</b><span>Drag &amp; drop or click to browse</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Community Certificate</b><span>Drag &amp; drop or click to browse</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Photo &amp; Signature</b><span>Drag &amp; drop or click to browse</span><input type="file" accept="image/*" class="hidden" /></div>
+          <div class="dropzone" data-dz><i class="fa-solid fa-cloud-arrow-up"></i><b>Sports / Category Cert.</b><span>Optional · Drag &amp; drop</span><input type="file" accept=".pdf,image/*" class="hidden" /></div>
+        </div>
+      </section>
+
+      <!-- STEP 9 : Declaration -->
+      <section class="form-section-card hidden" data-step-name="declaration">
+        <div class="form-section-title"><div class="fst-ico"><i class="fa-solid fa-file-shield"></i></div><div><h3>Declaration</h3></div></div>
+        <div class="declare-box">
+          <b>Declaration</b><br/>
+          I hereby declare that all the information furnished in this application is true, correct and complete to the best of my knowledge. I understand that any false information or suppression of facts may lead to cancellation of my admission. I agree to abide by all rules and regulations of Universe University.
+        </div>
+        <div class="field mt-24"><label>Place</label><input type="text" data-save="place" /></div>
+        <div class="field"><label>Date</label><input type="date" data-save="declaredate" /></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:.9rem;font-weight:700;color:var(--ink);margin-top:14px;cursor:pointer">
+          <input type="checkbox" id="decl-check" style="accent-color:#7c3aed;width:18px;height:18px;margin-top:3px" />
+          I have read and accept the declaration. <span class="req">*</span>
+        </label>
+      </section>
+
+      <!-- Step nav -->
+      <div class="step-nav">
+        <button class="btn btn-glass" id="prev-btn" data-goto="0"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-primary btn-magnetic" id="next-btn"><i class="fa-solid fa-arrow-right"></i> Save &amp; Continue</button>
+        <button class="btn btn-gradient-warm btn-magnetic hidden" id="submit-btn"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Success modal -->
+<div class="modal" id="success-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box" style="text-align:center" data-confetti="auto">
+    <div class="auth-success"><div class="tick-circle"><i class="fa-solid fa-check"></i></div>
+      <h2>Application <span class="grad-text">Submitted!</span></h2>
+      <p>Your application has been received successfully. Keep this ID safe for tracking.</p>
+      <div class="demo-box" style="text-align:center"><b>Application ID:</b> <code>UNV-2026-045812</code></div>
+      <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center">
+        <a href="application-status.html" class="btn btn-primary"><i class="fa-solid fa-diagram-project"></i> Track Status</a>
+        <a href="student-dashboard.html" class="btn btn-glass"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      </div>
+    </div>
+    <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/admission.js"></script>
+</body>
+</html>

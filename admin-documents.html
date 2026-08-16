@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document Verification | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-3"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html" class="active"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Document Verification</h2><p>5 documents awaiting verification</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button></div>
+  </header>
+
+  <main class="content">
+    <div style="max-width:980px;margin-inline:auto">
+      <div class="grid grid-3 mb-24">
+        <div class="widget" data-reveal="up-fast"><div class="w-ico w-orange"><i class="fa-solid fa-clock"></i></div><div class="w-value"><span data-count="5">0</span></div><div class="w-label">Pending Review</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-cyan"><i class="fa-solid fa-check"></i></div><div class="w-value"><span data-count="11240">0</span></div><div class="w-label">Verified</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-red" style="background:linear-gradient(135deg,#f43f5e,#fb7185)"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="w-value"><span data-count="23">0</span></div><div class="w-label">Flagged Fraud</div></div>
+      </div>
+
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-folder-open" style="color:var(--purple)"></i> Verification Queue</h3><span class="chip chip-blue">Auto-checks: OCR + QR + Database</span></div>
+        <div class="table-wrap">
+          <table class="data" id="doc-table">
+            <thead><tr><th>Student</th><th>Document</th><th>Uploaded</th><th>Auto-check</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px">S</div><div><b>Simran Kaur</b><div class="text-xs text-muted">UNV-047501</div></div></div></td><td><i class="fa-solid fa-file-pdf" style="color:var(--purple);margin-right:6px"></i> Community Certificate</td><td>Mar 10</td><td><span class="chip chip-green">Matched</span></td><td><span class="status st-pending">Pending</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="verify(this,'Simran Kaur')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="flag(this,'Simran Kaur')"><i class="fa-solid fa-flag"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#06b6d4)">D</div><div><b>Deepak Menon</b><div class="text-xs text-muted">UNV-047512</div></div></div></td><td><i class="fa-solid fa-file-pdf" style="color:var(--purple);margin-right:6px"></i> 12th Marksheet</td><td>Mar 11</td><td><span class="chip chip-green">Matched</span></td><td><span class="status st-pending">Pending</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="verify(this,'Deepak Menon')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="flag(this,'Deepak Menon')"><i class="fa-solid fa-flag"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f97316,#f43f5e)">L</div><div><b>Lakshmi Iyer</b><div class="text-xs text-muted">UNV-047530</div></div></div></td><td><i class="fa-solid fa-image" style="color:var(--cyan-deep);margin-right:6px"></i> Signature</td><td>Mar 11</td><td><span class="chip chip-orange">Mismatch</span></td><td><span class="status st-pending">Pending</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="verify(this,'Lakshmi Iyer')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="flag(this,'Lakshmi Iyer')"><i class="fa-solid fa-flag"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#06b6d4,#0891b2)">G</div><div><b>Gaurav Joshi</b><div class="text-xs text-muted">UNV-047544</div></div></div></td><td><i class="fa-solid fa-file-pdf" style="color:var(--purple);margin-right:6px"></i> Transfer Certificate</td><td>Mar 12</td><td><span class="chip chip-green">Matched</span></td><td><span class="status st-pending">Pending</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="verify(this,'Gaurav Joshi')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="flag(this,'Gaurav Joshi')"><i class="fa-solid fa-flag"></i></button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+function verify(btn, name) {
+  const row = btn.closest("tr");
+  row.querySelector(".status").className = "status st-verified";
+  row.querySelector(".status").innerHTML = "<span></span> Verified";
+  toast(name + " — document verified ✓", "success");
+}
+function flag(btn, name) {
+  const row = btn.closest("tr");
+  row.querySelector(".status").className = "status st-rejected";
+  row.querySelector(".status").innerHTML = "<span></span> Flagged";
+  toast(name + " — document flagged for review", "error");
+}
+</script>
+</body>
+</html>

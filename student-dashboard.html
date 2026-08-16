@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Dashboard | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-blob blob-1"></div><div class="bg-blob blob-2"></div>
+  <div class="mesh"></div>
+</div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <a href="index.html" class="brand">
+    <img src="images/Stackly_logo.png" alt="Logo" />
+    <div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div>
+  </a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot">
+    <a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<!-- Main -->
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Dashboard</h2><p>Welcome back, <span data-user-name>Student</span>! <span class="badge-dot-pulse" style="display:inline-block;vertical-align:middle;margin-left:4px"></span></p></div>
+    <div class="tb-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search dashboard..." /></div>
+    <div class="tb-actions">
+      <button class="icon-btn" data-theme-toggle title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="notifications.html" class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a>
+      <div class="dd" data-dropdown>
+        <button class="icon-btn profile-initials" style="width:46px;height:46px;padding:0;overflow:hidden" aria-label="Account"><span data-user-initials>ST</span></button>
+        <div class="dd-menu">
+          <div class="dd-head"><b data-user-name>Student</b><span data-user-email>student@universe.edu</span><span data-user-id>STU2026</span></div>
+          <a href="profile.html"><i class="fa-solid fa-id-card"></i> My Profile</a>
+          <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+          <button data-theme-toggle><i class="fa-solid fa-circle-half-stroke"></i> Dark / Light Mode</button>
+          <button data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- Welcome banner -->
+    <div class="glass-card" style="padding:26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px;background:linear-gradient(120deg, rgba(29,63,216,.92), rgba(124,58,237,.9), rgba(6,182,212,.88));border:none;position:relative;overflow:hidden">
+      <div class="bg-blob" style="background:rgba(255,255,255,.15);width:220px;height:220px;top:-90px;right:-40px;filter:blur(50px)"></div>
+      <img src="images/graduation-cap.svg" alt="Grad" style="width:96px;flex:none" class="anim-floaty" />
+      <div style="position:relative;z-index:1;flex:1;min-width:220px">
+        <h2 style="color:#fff;font-size:1.35rem">Hi <span data-user-name>Student</span>, let's complete your admission! 🎓</h2>
+        <p style="color:rgba(255,255,255,.85);font-size:.92rem;margin-top:4px">3 steps remaining — admission form, fee payment &amp; document upload. Deadline: <b style="color:#ffd8a8">March 31, 2026</b></p>
+        <a href="admission-form.html" class="btn btn-sm" style="background:#fff;color:#1d3fd8;margin-top:12px"><i class="fa-solid fa-arrow-right"></i> Continue Application</a>
+      </div>
+    </div>
+
+    <!-- Widgets -->
+    <div class="widgets">
+      <div class="widget" data-reveal="up-fast"><i class="fa-solid fa-diagram-project w-bg"></i>
+        <div class="w-ico w-blue"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="w-value"><span data-count="45">0</span>%</div><div class="w-label">Application Progress</div>
+        <span class="w-trend chip-blue">5 of 11 sections</span>
+        <div class="progress sm mt-16"><div class="bar" style="width:45%"></div></div>
+      </div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><i class="fa-solid fa-folder-open w-bg"></i>
+        <div class="w-ico w-purple"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+        <div class="w-value"><span data-count="3">0</span></div><div class="w-label">Pending Documents</div>
+        <span class="w-trend chip-orange">2 overdue</span>
+        <div class="progress sm mt-16"><div class="bar warm" style="width:55%"></div></div>
+      </div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><i class="fa-solid fa-wallet w-bg"></i>
+        <div class="w-ico w-cyan"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="w-value">₹<span data-count="2500">0</span></div><div class="w-label">Fee Paid</div>
+        <span class="w-trend chip-green">₹800 due</span>
+        <div class="progress sm mt-16"><div class="bar cyan" style="width:76%"></div></div>
+      </div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.18s"><i class="fa-solid fa-ticket w-bg"></i>
+        <div class="w-ico w-orange"><i class="fa-solid fa-file-signature"></i></div>
+        <div class="w-value">UNV-<span data-count="45812">0</span></div><div class="w-label">Application ID</div>
+        <span class="w-trend chip-blue">Under Review</span>
+      </div>
+    </div>
+
+    <!-- Status stepper + important dates -->
+    <div class="dash-grid">
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-road" style="color:var(--purple)"></i> Admission Timeline</h3><a href="application-status.html" class="prog-link">Details <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="panel-body">
+          <div class="stepper">
+            <div class="step done"><div class="st-circle"></div><span class="st-label">Submitted</span></div>
+            <div class="step done"><div class="st-circle"></div><span class="st-label">Verified</span></div>
+            <div class="step active"><div class="st-circle"><i class="fa-solid fa-spinner fa-spin" style="font-size:.85rem"></i></div><span class="st-label">Under Review</span></div>
+            <div class="step"><div class="st-circle"></div><span class="st-label">Approval</span></div>
+            <div class="step"><div class="st-circle"></div><span class="st-label">Confirmed</span></div>
+          </div>
+          <div class="timeline mt-24">
+            <div class="tl-item done"><span class="tl-time">Feb 02 · 11:20 AM</span><h5>Application Submitted</h5><p>Application UNV-2026-045812 received</p></div>
+            <div class="tl-item done"><span class="tl-time">Feb 05 · 09:00 AM</span><h5>Documents Verified</h5><p>10th &amp; 12th marksheets approved</p></div>
+            <div class="tl-item current"><span class="tl-time">Now</span><h5>Under Review</h5><p>Department panel is reviewing your profile</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-calendar-days" style="color:var(--orange)"></i> Important Dates</h3></div>
+        <div class="panel-body">
+          <div class="list-row"><span class="lr-ico w-blue"><i class="fa-solid fa-file-pen"></i></span><div><b>Admission Form Deadline</b><span>Mar 31, 2026 · 11:59 PM</span></div><span class="chip chip-orange" style="margin-left:auto">18 days</span></div>
+          <div class="list-row"><span class="lr-ico w-purple"><i class="fa-solid fa-money-check-dollar"></i></span><div><b>Application Fee Due</b><span>₹800 · before Mar 20</span></div><span class="chip chip-orange" style="margin-left:auto">Urgent</span></div>
+          <div class="list-row"><span class="lr-ico w-cyan"><i class="fa-solid fa-file-circle-check"></i></span><div><b>Document Upload</b><span>Complete all 3 pending docs</span></div><span class="chip chip-blue" style="margin-left:auto">2 overdue</span></div>
+          <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-tv"></i></span><div><b>Entrance Exam 2026</b><span>Apr 19 · Hall ticket from Apr 5</span></div><span class="chip chip-green" style="margin-left:auto">Scheduled</span></div>
+          <a href="admission-form.html" class="btn btn-outline btn-block mt-16"><i class="fa-solid fa-pen-to-square"></i> Open Admission Form</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="dash-grid">
+      <div class="panel" data-reveal>
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--royal)"></i> Admission Statistics</h3><span class="chip chip-blue">2026 Cycle</span></div>
+        <div class="panel-body">
+          <div class="bar-chart" data-bars>
+            <div class="bar-col"><span class="bar-val" data-bar="62" data-count="1200">0</span><div class="bar"></div><span class="bar-label">Jan</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="78" data-count="1680">0</span><div class="bar"></div><span class="bar-label">Feb</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="54" data-count="980">0</span><div class="bar"></div><span class="bar-label">Mar</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="85" data-count="2100">0</span><div class="bar"></div><span class="bar-label">Apr</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="92" data-count="2450">0</span><div class="bar"></div><span class="bar-label">May</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="70" data-count="1500">0</span><div class="bar"></div><span class="bar-label">Jun</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="100" data-count="2800">0</span><div class="bar"></div><span class="bar-label">Jul</span></div>
+          </div>
+          <div class="flex-between mt-16 text-sm"><span class="text-muted">Monthly applications received</span><b style="color:var(--purple)">12,710 total</b></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal style="transition-delay:.08s">
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--cyan-deep)"></i> Department-Wise Seats</h3></div>
+        <div class="panel-body">
+          <div class="donut" data-donut="72">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="70" fill="none" stroke="#e7ebff" stroke-width="16"/>
+              <circle class="donut-ring" cx="80" cy="80" r="70" fill="none" stroke="url(#donutGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8"/>
+              <defs><linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d3fd8"/><stop offset="50%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+            </svg>
+            <div class="donut-center"><div><div style="font-size:1.7rem;font-weight:900;color:var(--ink)" data-donut-pct>0</div><div class="text-xs text-muted">Seats filled</div></div></div>
+          </div>
+          <div class="mt-24">
+            <div class="hbar"><span class="hb-label"><i class="fa-solid fa-computer" style="color:var(--royal);margin-right:6px"></i> Engineering</span><div class="progress sm"><div class="bar" style="width:88%"></div></div><span class="hb-val">88%</span></div>
+            <div class="hbar"><span class="hb-label"><i class="fa-solid fa-heart-pulse" style="color:var(--purple);margin-right:6px"></i> Medicine</span><div class="progress sm"><div class="bar" style="width:64%"></div></div><span class="hb-val">64%</span></div>
+            <div class="hbar"><span class="hb-label"><i class="fa-solid fa-scale-balanced" style="color:var(--cyan-deep);margin-right:6px"></i> Management</span><div class="progress sm"><div class="bar cyan" style="width:71%"></div></div><span class="hb-val">71%</span></div>
+            <div class="hbar"><span class="hb-label"><i class="fa-solid fa-brain" style="color:var(--orange);margin-right:6px"></i> Sciences</span><div class="progress sm"><div class="bar warm" style="width:52%"></div></div><span class="hb-val">52%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Circulars + University news -->
+    <div class="dash-grid">
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-file-lines" style="color:var(--orange)"></i> Latest Circulars</h3><a href="#" onclick="event.preventDefault()" class="prog-link">View all</a></div>
+        <div class="panel-body" style="padding-top:8px">
+          <div class="notif-item"><span class="n-ico w-orange"><i class="fa-solid fa-circle-exclamation"></i></span><div><div class="n-title">Phase 1 Exam Date Announced</div><div class="n-time">Admissions Cell · Apr 19, 2026</div></div></div>
+          <div class="notif-item"><span class="n-ico w-purple"><i class="fa-solid fa-medal"></i></span><div><div class="n-title">Scholarship Deadline Extended</div><div class="n-time">Finance Office · Mar 25, 2026</div></div></div>
+          <div class="notif-item"><span class="n-ico w-cyan"><i class="fa-solid fa-hotel"></i></span><div><div class="n-title">Hostel Round 1 Allotment</div><div class="n-time">Hostel Office · Mar 18, 2026</div></div></div>
+          <div class="notif-item"><span class="n-ico w-blue"><i class="fa-solid fa-file-import"></i></span><div><div class="n-title">Document Verification Camps</div><div class="n-time">Admissions Cell · Mar 10, 2026</div></div></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-newspaper" style="color:var(--royal)"></i> University News</h3><span class="chip chip-green">Live</span></div>
+        <div class="panel-body" style="padding-top:8px">
+          <div class="news-card" style="padding:14px 0;border-bottom:1px dashed #e6eafc"><div class="news-date" style="width:52px;height:56px"><div style="text-align:center"><b>14</b><span>Mar</span></div></div><div><h4 style="font-size:.92rem">University ranked #1 for placements 2026</h4><p class="text-xs">94% placement, 850+ recruiters</p></div></div>
+          <div class="news-card" style="padding:14px 0;border-bottom:1px dashed #e6eafc"><div class="news-date" style="width:52px;height:56px"><div style="text-align:center"><b>09</b><span>Mar</span></div></div><div><h4 style="font-size:.92rem">New AI &amp; Data Science lab inaugurated</h4><p class="text-xs">40 high-performance GPUs for students</p></div></div>
+          <div class="news-card" style="padding:14px 0"><div class="news-date" style="width:52px;height:56px"><div style="text-align:center"><b>05</b><span>Mar</span></div></div><div><h4 style="font-size:.92rem">National sports meet — 12 gold medals</h4><p class="text-xs">Best university in the state</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="dash-grid-3">
+      <a href="admission-form.html" class="glass-card card-hover card-glow" style="padding:24px;display:flex;gap:14px;align-items:center" data-reveal="up-fast"><span class="lr-ico w-purple" style="width:52px;height:52px;font-size:1.2rem"><i class="fa-solid fa-file-signature"></i></span><div><h4>Admission Form</h4><p class="text-xs text-muted">Complete section 6 of 11</p></div><i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--purple)"></i></a>
+      <a href="certificates.html" class="glass-card card-hover card-glow" style="padding:24px;display:flex;gap:14px;align-items:center" data-reveal="up-fast" style2="transition-delay:.06s"><span class="lr-ico w-orange" style="width:52px;height:52px;font-size:1.2rem"><i class="fa-solid fa-folder-open"></i></span><div><h4>Upload Certificates</h4><p class="text-xs text-muted">3 documents pending</p></div><i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--orange)"></i></a>
+      <a href="fee-payment.html" class="glass-card card-hover card-glow" style="padding:24px;display:flex;gap:14px;align-items:center" data-reveal="up-fast" style3="transition-delay:.12s"><span class="lr-ico w-cyan" style="width:52px;height:52px;font-size:1.2rem"><i class="fa-solid fa-wallet"></i></span><div><h4>Pay Balance Fee</h4><p class="text-xs text-muted">₹800 · due Mar 20</p></div><i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--cyan-deep)"></i></a>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

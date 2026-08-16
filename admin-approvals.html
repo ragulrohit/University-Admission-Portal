@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admission Approvals | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-2"></div><div class="bg-blob blob-3"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html" class="active"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Admission Approvals</h2><p>12 awaiting review · 3 ready to approve</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><button class="btn btn-sm btn-primary" onclick="toast('All eligible applications approved in bulk','success')"><i class="fa-solid fa-check-double"></i> Bulk Approve</button></div>
+  </header>
+
+  <main class="content">
+    <div style="max-width:980px;margin-inline:auto">
+      <div class="grid grid-3 mb-24">
+        <div class="widget" data-reveal="up-fast"><div class="w-ico w-purple"><i class="fa-solid fa-hourglass-half"></i></div><div class="w-value"><span data-count="12">0</span></div><div class="w-label">Awaiting Review</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-cyan"><i class="fa-solid fa-list-check"></i></div><div class="w-value"><span data-count="486">0</span></div><div class="w-label">Approved This Week</div></div>
+        <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-orange"><i class="fa-solid fa-ban"></i></div><div class="w-value"><span data-count="8">0</span></div><div class="w-label">Rejected</div></div>
+      </div>
+
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-inbox" style="color:var(--royal)"></i> Pending Approvals</h3><span class="chip chip-orange"><i class="fa-solid fa-bolt"></i> Process oldest first</span></div>
+        <div class="table-wrap">
+          <table class="data" id="approval-table">
+            <thead><tr><th>Applicant</th><th>Course</th><th>12th %</th><th>Score</th><th>Eligibility</th><th>Decision</th></tr></thead>
+            <tbody>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px">N</div><div><b>Neha Gupta</b><div class="text-xs text-muted">UNV-047201</div></div></div></td><td>B.Tech AI</td><td>94.5%</td><td>182/200</td><td><span class="chip chip-green">Eligible</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="approve(this,'Neha Gupta')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="reject(this,'Neha Gupta')"><i class="fa-solid fa-xmark"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#06b6d4)">M</div><div><b>Mohammed Irfan</b><div class="text-xs text-muted">UNV-047233</div></div></div></td><td>MBBS</td><td>97.8%</td><td>190/200</td><td><span class="chip chip-green">Eligible</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="approve(this,'Mohammed Irfan')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="reject(this,'Mohammed Irfan')"><i class="fa-solid fa-xmark"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f97316,#f43f5e)">T</div><div><b>Tanvi Shah</b><div class="text-xs text-muted">UNV-047289</div></div></div></td><td>BBA</td><td>86.2%</td><td>—</td><td><span class="chip chip-orange">Docs pending</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="approve(this,'Tanvi Shah')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="reject(this,'Tanvi Shah')"><i class="fa-solid fa-xmark"></i></button></div></td></tr>
+              <tr><td><div class="flex" style="gap:10px"><div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#06b6d4,#0891b2)">V</div><div><b>Vikram Rao</b><div class="text-xs text-muted">UNV-047301</div></div></div></td><td>BA-LLB</td><td>90.1%</td><td>171/200</td><td><span class="chip chip-green">Eligible</span></td><td><div class="t-actions"><button class="btn-icon green" onclick="approve(this,'Vikram Rao')"><i class="fa-solid fa-check"></i></button><button class="btn-icon red" onclick="reject(this,'Vikram Rao')"><i class="fa-solid fa-xmark"></i></button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+function approve(btn, name) { btn.closest("tr").style.opacity = ".4"; toast(name + " approved ✓", "success"); }
+function reject(btn, name) { btn.closest("tr").style.opacity = ".4"; toast(name + " rejected — notified", "error"); }
+</script>
+</body>
+</html>

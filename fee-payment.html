@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fee Payment | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<style>
+.pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+.pay-method { padding: 16px 12px; border-radius: var(--r-md); border: 2px solid #dbe2f7; background: rgba(255,255,255,.8); text-align: center; cursor: pointer; transition: .3s var(--ease); font-weight: 700; font-size: .88rem; color: var(--muted); }
+.pay-method i { font-size: 1.4rem; display: block; margin-bottom: 8px; color: var(--purple); }
+.pay-method:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--purple-light); }
+.pay-method.active { border-color: var(--purple); background: var(--grad-primary); color: #fff; box-shadow: 0 10px 26px rgba(29,63,216,.3); }
+.pay-method.active i { color: #fff; }
+.pay-panel { animation: fadeUp .45s var(--ease) both; }
+.summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #e6eafc; font-size: .92rem; }
+.summary-row.total { border-bottom: none; font-size: 1.25rem; font-weight: 900; color: var(--ink); padding-top: 14px; }
+.qr-box { width: 200px; height: 200px; margin: 0 auto 14px; background: #fff; border-radius: var(--r-md); display: grid; place-items: center; box-shadow: var(--shadow-md); }
+.qr-box svg { width: 160px; height: 160px; }
+.upi-id { text-align: center; font-weight: 800; letter-spacing: 1.5px; color: var(--royal); }
+.pay-panel .float-field { position: relative; margin-bottom: 16px; }
+.pay-panel .float-field label { display: block; margin-bottom: 7px; font-weight: 700; font-size: .84rem; color: var(--ink); }
+.pay-panel .float-field input { width: 100%; height: 56px; padding: 13px 48px 13px 16px; border: 1.5px solid #dbe2f7; border-radius: var(--r-md); background: rgba(255,255,255,.85); color: var(--ink); font-size: .95rem; outline: none; box-sizing: border-box; }
+.pay-panel .float-field input:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,58,237,.14); background: #fff; }
+.pay-panel .float-field .ff-ico { position: absolute; right: 16px; bottom: 20px; color: var(--muted); }
+@media (max-width: 720px) { .pay-methods { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-2"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html" class="active"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Fee Payment</h2><p>Secure payment gateway · <b style="color:#059669">256-bit SSL</b></p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a></div>
+  </header>
+
+  <main class="content">
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:22px;max-width:1080px;margin-inline:auto">
+      <div>
+        <!-- Payment methods -->
+        <div class="panel" data-reveal="left">
+          <div class="panel-head"><h3><i class="fa-solid fa-credit-card" style="color:var(--royal)"></i> Choose Payment Method</h3></div>
+          <div class="panel-body">
+            <div class="pay-methods">
+              <button class="pay-method active" data-pm="upi"><i class="fa-solid fa-mobile-screen-button"></i> UPI</button>
+              <button class="pay-method" data-pm="debit"><i class="fa-solid fa-money-check"></i> Debit Card</button>
+              <button class="pay-method" data-pm="credit"><i class="fa-solid fa-credit-card"></i> Credit Card</button>
+              <button class="pay-method" data-pm="netbank"><i class="fa-solid fa-building-columns"></i> Net Banking</button>
+              <button class="pay-method" data-pm="wallet"><i class="fa-solid fa-wallet"></i> Wallet</button>
+              <button class="pay-method" data-pm="qr"><i class="fa-solid fa-qrcode"></i> QR Code</button>
+            </div>
+
+            <!-- UPI -->
+            <div class="pay-panel" data-pm-panel="upi">
+              <div class="float-field"><label>Enter UPI ID</label><input type="text" placeholder="yourname@upi" /><i class="fa-solid fa-at ff-ico"></i></div>
+              <div class="flex" style="gap:10px;flex-wrap:wrap"><span class="chip chip-cyan"><i class="fa-brands fa-google-pay"></i> GPay</span><span class="chip chip-blue"><i class="fa-brands fa-paypal"></i> PhonePe</span><span class="chip chip-orange">Paytm</span></div>
+            </div>
+            <!-- Debit -->
+            <div class="pay-panel hidden" data-pm-panel="debit">
+              <div class="field"><label>Card Number</label><input type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" /></div>
+              <div class="fgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px"><div class="field"><label>Expiry</label><input type="text" maxlength="5" placeholder="MM/YY" /></div><div class="field"><label>CVV</label><input type="password" maxlength="4" placeholder="•••" /></div></div>
+            </div>
+            <!-- Credit -->
+            <div class="pay-panel hidden" data-pm-panel="credit">
+              <div class="field"><label>Card Number</label><input type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" /></div>
+              <div class="fgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px"><div class="field"><label>Expiry</label><input type="text" maxlength="5" placeholder="MM/YY" /></div><div class="field"><label>CVV</label><input type="password" maxlength="4" placeholder="•••" /></div></div>
+            </div>
+            <!-- Net banking -->
+            <div class="pay-panel hidden" data-pm-panel="netbank">
+              <div class="field"><label>Select Bank</label>
+                <select><option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak</option><option>Other Banks</option></select>
+              </div>
+            </div>
+            <!-- Wallet -->
+            <div class="pay-panel hidden" data-pm-panel="wallet">
+              <div class="flex" style="gap:12px;flex-wrap:wrap">
+                <button class="chip chip-orange" style="padding:12px 20px;font-size:.9rem"><i class="fa-solid fa-wallet"></i> Paytm Wallet</button>
+                <button class="chip chip-blue" style="padding:12px 20px;font-size:.9rem"><i class="fa-solid fa-wallet"></i> Amazon Pay</button>
+                <button class="chip chip-cyan" style="padding:12px 20px;font-size:.9rem"><i class="fa-solid fa-wallet"></i> MobiKwik</button>
+              </div>
+            </div>
+            <!-- QR -->
+            <div class="pay-panel hidden" data-pm-panel="qr">
+              <div class="qr-box">
+                <svg viewBox="0 0 29 29"><rect width="29" height="29" fill="white"/><g fill="#111"><rect x="1" y="1" width="7" height="7" fill="#111"/><rect x="9" y="1" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="21" y="1" width="7" height="7" fill="#111"/><rect x="1" y="21" width="7" height="7" fill="#111"/><rect x="9" y="11" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="21" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/></g></svg>
+              </div>
+              <div class="upi-id">universe@admission</div>
+              <p class="text-sm text-center text-muted" style="margin-top:6px">Scan with any UPI app to pay ₹3,300</p>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block btn-magnetic mt-16" id="pay-now"><i class="fa-solid fa-lock"></i> Pay ₹3,300 Securely</button>
+            <p class="text-sm text-muted text-center mt-16"><i class="fa-solid fa-shield-halved" style="color:#059669"></i> Payments are encrypted &amp; PCI-DSS compliant</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div>
+        <div class="panel" data-reveal="right">
+          <div class="panel-head"><h3><i class="fa-solid fa-receipt" style="color:var(--orange)"></i> Payment Summary</h3></div>
+          <div class="panel-body">
+            <div class="summary-row"><span>Application Fee</span><b>₹1,000</b></div>
+            <div class="summary-row"><span>Entrance Exam Fee</span><b>₹800</b></div>
+            <div class="summary-row"><span>Document Processing</span><b>₹500</b></div>
+            <div class="summary-row"><span>Hostel Booking (Advance)</span><b>₹700</b></div>
+            <div class="summary-row"><span>Transport (Q1)</span><b>₹300</b></div>
+            <div class="summary-row total"><span>Total Amount</span><span class="grad-text">₹3,300</span></div>
+            <div class="chip chip-green mt-16"><i class="fa-solid fa-circle-check"></i> Application ID: UNV-2026-045812</div>
+            <div class="chip chip-blue mt-16"><i class="fa-solid fa-circle-info"></i> Paid before Mar 20 to avoid late fee</div>
+          </div>
+        </div>
+
+        <div class="panel mt-24" data-reveal="right" style="transition-delay:.1s">
+          <div class="panel-head"><h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--purple)"></i> Payment History</h3></div>
+          <div class="panel-body">
+            <div class="list-row"><span class="lr-ico w-cyan"><i class="fa-solid fa-check"></i></span><div><b>Application Fee — Paid</b><span>UPI · Feb 02, 2026 · ₹2,500</span></div><span class="chip chip-green" style="margin-left:auto">Success</span></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-hourglass-half"></i></span><div><b>Balance Fee — Due</b><span>₹800 · Due Mar 20</span></div><span class="chip chip-orange" style="margin-left:auto">Pending</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Success modal -->
+<div class="modal" id="pay-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box" style="text-align:center;max-width:520px">
+    <div class="auth-success">
+      <div class="tick-circle" data-confetti="auto"><i class="fa-solid fa-check"></i></div>
+      <h2>Payment <span class="grad-text">Successful!</span></h2>
+      <p>Your payment of <b style="color:var(--royal);font-size:1.2rem">₹3,300</b> has been received.<br/>Transaction ID: <b style="color:var(--purple)">TXN-9F2K47AL</b></p>
+    </div>
+    <div id="receipt-area" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--royal);padding-bottom:10px;margin-bottom:12px">
+        <div><div style="font-weight:900;color:var(--royal);font-size:1.1rem">UNIVERSE UNIVERSITY</div><div style="font-size:.72rem;color:var(--muted)">Admission Portal · Official Receipt</div></div>
+        <div style="text-align:right;font-size:.78rem"><b>Date: 13-03-2026</b><br/><span class="text-muted">Payment Receipt</span></div>
+      </div>
+      <table class="data" style="font-size:.84rem"><tr><th>Description</th><th>Amount</th></tr><tr><td>Application + Exam + Processing</td><td>₹2,600</td></tr><tr><td>Hostel Advance + Transport</td><td>₹700</td></tr><tr><td style="font-weight:800">Total</td><td style="font-weight:800;color:var(--royal)">₹3,300</td></tr></table>
+      <div style="font-size:.74rem;color:var(--muted);margin-top:10px">TXN ID: TXN-9F2K47AL · Method: UPI · Ref: UNV-2026-045812</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+      <a href="student-dashboard.html" class="btn btn-glass"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    </div>
+    <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(function () {
+  const methods = document.querySelectorAll(".pay-method");
+  methods.forEach(m => m.addEventListener("click", () => {
+    methods.forEach(x => x.classList.remove("active"));
+    m.classList.add("active");
+    document.querySelectorAll("[data-pm-panel]").forEach(p => p.classList.add("hidden"));
+    document.querySelector('[data-pm-panel="' + m.dataset.pm + '"]').classList.remove("hidden");
+  }));
+  document.getElementById("pay-now").addEventListener("click", function () {
+    this.disabled = true;
+    this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing payment...';
+    setTimeout(() => {
+      openModal("pay-modal");
+      this.disabled = false;
+      this.innerHTML = '<i class="fa-solid fa-lock"></i> Pay ₹3,300 Securely';
+    }, 1800);
+  });
+})();
+</script>
+</body>
+</html>

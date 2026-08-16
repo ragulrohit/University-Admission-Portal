@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Account | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-2"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<div class="auth-shell">
+  <aside class="auth-showcase">
+    <div class="as-inner">
+      <a href="index.html" class="brand">
+        <img src="images/Stackly_logo.png" alt="Logo" style="background:#fff;border-radius:12px;padding:4px;width:48px;height:48px" />
+        <div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div>
+      </a>
+      <h2>Create your future<br/>with us</h2>
+      <p>Join our student community and begin your admission journey today.</p>
+    </div>
+    <div class="as-art"><img src="images/graduation-cap.svg" alt="Graduation" /></div>
+  </aside>
+  <main class="auth-panel" style="min-height:100vh">
+  <div class="auth-card">
+    <div class="auth-topbar"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>
+    <div class="auth-logo-mobile"><img src="images/Stackly_logo.png" alt="Logo" /></div>
+    <div class="auth-head">
+      <h1>Create Your <span class="grad-text">Account</span></h1>
+      <p>Fill in your details to get started</p>
+    </div>
+
+    <form id="create-account-form" novalidate>
+      <div class="float-field">
+        <input type="text" name="fullname" placeholder=" " required data-rule="fullname" />
+        <label>Full Name</label><i class="fa-solid fa-user ff-ico"></i><div class="msg"></div>
+      </div>
+      <div class="float-field">
+        <input type="email" name="email" placeholder=" " required data-rule="email" />
+        <label>Email Address</label><i class="fa-solid fa-envelope ff-ico"></i><div class="msg"></div>
+      </div>
+      <div class="float-field">
+        <input type="tel" name="mobile" placeholder=" " required data-rule="mobile" maxlength="10" />
+        <label>Phone Number</label><i class="fa-solid fa-phone ff-ico"></i><div class="msg"></div>
+      </div>
+      <div class="float-field">
+        <select name="role" required data-rule="required">
+          <option value="" selected disabled>Select Role</option>
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+        <label>Role</label><i class="fa-solid fa-user-tag ff-ico"></i><div class="msg"></div>
+      </div>
+      <div class="float-field">
+        <input type="password" name="password" placeholder=" " required data-rule="password" />
+        <label>Password</label><i class="fa-solid fa-eye eye ff-ico"></i><div class="msg"></div>
+      </div>
+      <div class="float-field">
+        <input type="password" name="confirm" placeholder=" " required data-rule="confirm" />
+        <label>Confirm Password</label><i class="fa-solid fa-eye eye ff-ico"></i><div class="msg"></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg btn-block btn-magnetic"><i class="fa-solid fa-arrow-right"></i> Continue</button>
+    </form>
+
+    <div class="or-divider">or continue with</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <button type="button" class="social-btn google" id="google-create"><svg class="google-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.96h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.26z"/><path fill="#34A853" d="M12 21.7c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.3v2.53A9.74 9.74 0 0 0 12 21.7z"/><path fill="#FBBC05" d="M6.54 13.78A5.84 5.84 0 0 1 6.23 12c0-.62.11-1.22.31-1.78V7.69H3.3A9.73 9.73 0 0 0 2.27 12c0 1.56.37 3.03 1.03 4.31l3.24-2.53z"/><path fill="#EA4335" d="M12 6.19c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.26 14.63 2.3 12 2.3a9.74 9.74 0 0 0-8.7 5.39l3.24 2.53C7.31 7.91 9.46 6.19 12 6.19z"/></svg> Google</button>
+      <button type="button" class="social-btn facebook" id="facebook-create"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+    </div>
+    <div class="auth-alt">Already have an account? <a href="student-login.html">Login</a></div>
+  </div>
+</main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  const createForm = document.getElementById('create-account-form');
+  createForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = [...createForm.querySelectorAll('[data-rule]')];
+    let valid = true;
+    fields.forEach(field => {
+      const value = field.value.trim();
+      const match = field.name === 'confirm' ? value === createForm.password.value : value !== '';
+      field.classList.toggle('invalid', !match);
+      if (!match) valid = false;
+    });
+    if (!valid) { toast('Please fill all fields correctly', 'warn'); return; }
+    toast('Account details saved. Please login to continue.', 'success');
+    setTimeout(() => { window.location.href = 'student-login.html'; }, 700);
+  });
+  document.getElementById('google-create').addEventListener('click', () => {
+    window.location.href = '404.html';
+  });
+  document.getElementById('facebook-create').addEventListener('click', () => {
+    window.location.href = '404.html';
+  });
+</script>
+</body>
+</html>

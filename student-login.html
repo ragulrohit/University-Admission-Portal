@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Login | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-blob blob-1"></div><div class="bg-blob blob-3"></div>
+  <div class="mesh"></div>
+</div>
+<canvas id="particles"></canvas>
+
+<div class="page-transition" id="page-transition"></div>
+
+<div class="auth-shell">
+  <!-- Showcase -->
+  <aside class="auth-showcase">
+    <div class="as-inner">
+      <a href="index.html" class="brand">
+        <img src="images/Stackly_logo.png" alt="Logo" style="background:#fff;border-radius:12px;padding:4px;width:48px;height:48px" />
+        <div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div>
+      </a>
+      <h2 data-reveal="left">Welcome Back to Your<br/>Admission Journey</h2>
+      <p data-reveal="left" style="transition-delay:.1s">Sign in to continue your application, check status, pay fees and download your hall ticket.</p>
+      <div class="as-points">
+        <div class="as-point" data-reveal="up-fast"><i class="fa-solid fa-gauge-high"></i><div><b>Real-time Application Tracking</b><span>Know exactly where your application stands</span></div></div>
+        <div class="as-point" data-reveal="up-fast" style="transition-delay:.08s"><i class="fa-solid fa-wallet"></i><div><b>Secure Online Fee Payment</b><span>UPI, cards, net banking &amp; wallets</span></div></div>
+        <div class="as-point" data-reveal="up-fast" style="transition-delay:.16s"><i class="fa-solid fa-ticket"></i><div><b>Hall Ticket &amp; Results</b><span>Download instantly, results auto-update</span></div></div>
+      </div>
+    </div>
+    <div class="as-art" data-reveal="zoom"><img src="images/graduation-cap.svg" alt="Graduation" /></div>
+  </aside>
+
+  <!-- Form -->
+  <main class="auth-panel">
+    <div class="auth-card" data-reveal="right">
+      <div class="auth-topbar"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>
+      <div class="auth-logo-mobile"><img src="images/Stackly_logo.png" alt="Logo" /></div>
+      <div class="auth-head">
+        <h1>Student <span class="grad-text">Login</span></h1>
+        <p>Enter your credentials to access the dashboard</p>
+      </div>
+
+      <form data-login-form="student" novalidate>
+        <div class="float-field">
+          <select name="role" data-rule="required" required>
+            <option value="" selected disabled>Select Role</option>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+          <label>Role</label>
+          <i class="fa-solid fa-user-tag ff-ico"></i>
+          <div class="msg"></div>
+        </div>
+        <div class="float-field">
+          <input type="text" name="email" placeholder=" " data-rule="email" />
+          <label for="email">Email Address</label>
+          <i class="fa-solid fa-envelope ff-ico"></i>
+          <div class="msg"></div>
+        </div>
+        <div class="float-field">
+          <input type="password" name="password" placeholder=" " data-rule="password" />
+          <label for="password">Password</label>
+          <i class="fa-solid fa-eye eye ff-ico"></i>
+          <div class="msg"></div>
+        </div>
+        <div class="flex-between" style="margin:4px 0 18px;font-size:.88rem">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--muted)">
+            <input type="checkbox" name="remember" style="accent-color:#7c3aed;width:16px;height:16px" /> Remember Me
+          </label>
+          <a href="404.html" style="color:var(--purple);font-weight:700">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block btn-magnetic"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+      </form>
+
+      <div class="or-divider">or continue with</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <button class="social-btn google" onclick="location.href='404.html'"><svg class="google-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.96h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.26z"/><path fill="#34A853" d="M12 21.7c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.3v2.53A9.74 9.74 0 0 0 12 21.7z"/><path fill="#FBBC05" d="M6.54 13.78A5.84 5.84 0 0 1 6.23 12c0-.62.11-1.22.31-1.78V7.69H3.3A9.73 9.73 0 0 0 2.27 12c0 1.56.37 3.03 1.03 4.31l3.24-2.53z"/><path fill="#EA4335" d="M12 6.19c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.26 14.63 2.3 12 2.3a9.74 9.74 0 0 0-8.7 5.39l3.24 2.53C7.31 7.91 9.46 6.19 12 6.19z"/></svg> Google</button>
+        <button class="social-btn facebook" onclick="location.href='404.html'"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+      </div>
+
+      <div class="demo-box" hidden>Demo mode — any valid email works.<br/>Admin: <code>admin@universe.edu</code> / <code>admin123</code></div>
+
+      <div class="auth-alt">New student? <a href="student-register.html">Create an account</a></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

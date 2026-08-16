@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+.contact-select-wrap { position:relative; width:100%; }
+.contact-select-wrap select { position:absolute!important; width:1px!important; height:1px!important; opacity:0!important; pointer-events:none!important; }
+.contact-select-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:13px 16px; border:1.5px solid #dbe2f7; border-radius:var(--r-md); background:rgba(255,255,255,.85); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.contact-select-menu { position:absolute; z-index:500; display:none; max-height:210px; overflow-y:auto; padding:6px; border:1px solid var(--border-glass); border-radius:var(--r-md); background:#fff; box-shadow:0 18px 45px rgba(11,17,32,.22); }
+.contact-select-menu.open { display:block; }
+.contact-select-option { display:block; width:100%; padding:10px 12px; border-radius:9px; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.contact-select-option:hover { background:rgba(124,58,237,.1); color:var(--purple); }
+.contact-map { overflow:hidden; border-radius:var(--r-lg); border:1px solid var(--border-glass); box-shadow:var(--shadow-md); margin-top:24px; }
+.contact-map iframe { display:block; width:100%; height:300px; border:0; }
+.map-details { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.map-detail { padding:16px; border-radius:var(--r-md); background:rgba(255,255,255,.68); border:1px solid var(--border-glass); }
+.map-detail i { color:var(--purple); margin-right:7px; }
+.map-detail b { display:block; font-size:.88rem; margin-bottom:4px; }
+.map-detail span { color:var(--muted); font-size:.78rem; }
+.contact-layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:start; gap:30px; }
+.contact-layout > * { min-width:0; }
+@media (max-width:900px) { .contact-layout { grid-template-columns:1fr!important; gap:24px; } }
+@media (max-width:760px) { .contact-layout .card { padding:22px 16px; } .contact-map iframe { height:240px; } .map-details { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="loader-screen" id="page-loader"><div><div class="loader-ring"><div class="loader-logo"><img src="images/Stackly_logo.png" alt="logo" style="width:34px;height:34px;border-radius:8px;background:#fff;padding:3px"/></div></div><div class="loader-text">LOADING CONTACT</div></div></div>
+<div class="page-transition" id="page-transition"></div>
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-3"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+
+<header class="site-header"><div class="container nav">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="programs.html">Programs</a><a href="departments.html">Departments</a><a href="scholarships.html">Scholarships</a><a href="campus.html">Campus</a><a href="contact.html" class="active">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="student-login.html" class="btn btn-ghost btn-login-hide"><i class="fa-solid fa-user-graduate"></i> Student</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+<div class="drawer-backdrop"></div>
+<div class="nav-drawer">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="programs.html"><i class="fa-solid fa-book-open"></i> Programs</a><a href="departments.html"><i class="fa-solid fa-building-columns"></i> Departments</a><a href="scholarships.html"><i class="fa-solid fa-medal"></i> Scholarships</a><a href="campus.html"><i class="fa-solid fa-city"></i> Campus</a><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a>
+  <div style="height:10px"></div>
+  <a href="student-login.html"><i class="fa-solid fa-user-graduate"></i> Student Login</a>
+</div>
+
+<section class="page-hero">
+  <div class="ornament orn-1"></div><div class="ornament orn-2"></div><div class="ornament orn-3"></div>
+  <div class="container">
+    <div class="breadcrumb" data-reveal><a href="index.html">Home</a> <i class="fa-solid fa-angle-right"></i> <span>Contact</span></div>
+    <h1 data-reveal="up-fast">We're Here <span class="grad-text">To Help</span></h1>
+    <p data-reveal="up-fast" style="transition-delay:.08s">Admission queries, campus visits, counselling — our team replies within 24 hours.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="contact-layout">
+      <div data-reveal="left">
+        <div class="info-card"><div class="ic-ico"><i class="fa-solid fa-location-dot"></i></div><div><h4>Main Campus</h4><p>Universe University, Knowledge Park III, Greater Noida, UP 201310, India</p></div></div>
+        <div class="info-card"><div class="ic-ico"><i class="fa-solid fa-phone"></i></div><div><h4>Admissions Helpline</h4><p><a href="tel:+911800112233" style="color:var(--ink)">1800-112-233</a> (toll-free) · Mon–Sat, 9 AM – 7 PM</p></div></div>
+        <div class="info-card"><div class="ic-ico"><i class="fa-solid fa-envelope"></i></div><div><h4>Email Us</h4><p><a href="mailto:admissions@universe.edu" style="color:var(--ink)">admissions@universe.edu</a><br/><a href="mailto:helpdesk@universe.edu" style="color:var(--ink)">helpdesk@universe.edu</a></p></div></div>
+        <div class="info-card"><div class="ic-ico"><i class="fa-solid fa-clock"></i></div><div><h4>Office Hours</h4><p>Mon–Sat: 9:00 AM – 7:00 PM<br/>Sun: 10:00 AM – 2:00 PM</p></div></div>
+      </div>
+      <div class="card" data-reveal="right">
+        <div class="card-head"><h3>Send Us a Message</h3><span class="eyebrow">We reply within 24 hours</span></div>
+        <form class="form-grid" onsubmit="return sendMessage(event)">
+          <div class="field span2"><label>Full Name *</label><input type="text" id="msg-name" placeholder="Enter your full name" required /></div>
+          <div class="field"><label>Email Address *</label><input type="email" id="msg-email" placeholder="you@example.com" required /></div>
+          <div class="field"><label>Phone Number</label><input type="tel" id="msg-phone" placeholder="+91 ..." /></div>
+          <div class="field"><label>Subject *</label>
+            <select id="msg-subject" class="contact-select">
+              <option>Admission Query</option>
+              <option>Scholarships</option>
+              <option>Fee &amp; Payments</option>
+              <option>Hostel &amp; Campus Life</option>
+              <option>Exam &amp; Results</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Preferred Counselling Mode</label>
+            <select id="msg-mode" class="contact-select">
+              <option>Call Back</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+            </select>
+          </div>
+          <div class="field span2"><label>Your Message *</label><textarea id="msg-body" rows="5" placeholder="Type your message here..." required></textarea></div>
+          <div class="field span2 flex-between" style="gap:14px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary btn-magnetic" style="min-width:180px"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="contact-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=77.470%2C28.445%2C77.535%2C28.485&amp;layer=mapnik&amp;marker=28.465%2C77.502" loading="lazy" title="University location map"></iframe></div>
+    <div class="map-details">
+      <div class="map-detail"><b><i class="fa-solid fa-car"></i>By Road</b><span>20 min from Knowledge Park Metro</span></div>
+      <div class="map-detail"><b><i class="fa-solid fa-bus"></i>Campus Shuttle</b><span>Shuttle every 30 minutes</span></div>
+      <div class="map-detail"><b><i class="fa-solid fa-square-parking"></i>Visitor Parking</b><span>Gate 2, Block C parking area</span></div>
+      <div class="map-detail"><b><i class="fa-solid fa-location-arrow"></i>Get Directions</b><span>Call 1800-112-233 for help</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-help" style="padding-top:42px">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Quick Help</span>
+      <h2>We Make Your <span class="grad-text">Next Step Easy</span></h2>
+      <p>Need help before you apply? Our admissions team is ready to guide you.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="glass-card info-card" data-reveal="up-fast"><div class="ic-ico"><i class="fa-solid fa-comments"></i></div><div><h4>Talk to a Counsellor</h4><p>Get course, eligibility and scholarship guidance from our admissions experts.</p></div></div>
+      <div class="glass-card info-card" data-reveal="up-fast"><div class="ic-ico"><i class="fa-solid fa-map-location-dot"></i></div><div><h4>Plan a Campus Visit</h4><p>Book a guided campus tour and explore classrooms, labs, hostels and facilities.</p></div></div>
+      <div class="glass-card info-card" data-reveal="up-fast"><div class="ic-ico"><i class="fa-solid fa-bolt"></i></div><div><h4>Fast Response</h4><p>Messages received during office hours are answered within 24 hours.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:18px"><img src="images/Stackly_logo.png" alt="Logo" style="background:#fff;border-radius:12px;padding:4px"/><div class="brand-name" style="color:#fff">UNIVERSE<br/><span style="color:#a78bfa">Admission Portal</span></div></div>
+        <p style="color:#a7b3d0;font-size:.92rem">A premium gateway to world-class education. Admissions 2026 open across 120+ programs and 45 departments.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li><li><a href="programs.html"><i class="fa-solid fa-angle-right"></i> Programs</a></li><li><a href="departments.html"><i class="fa-solid fa-angle-right"></i> Departments</a></li><li><a href="scholarships.html"><i class="fa-solid fa-angle-right"></i> Scholarships</a></li><li><a href="gallery.html"><i class="fa-solid fa-angle-right"></i> Gallery</a></li>
+      </ul></div>
+      <div><h4>Admissions</h4><ul>
+        <li><a href="student-register.html"><i class="fa-solid fa-angle-right"></i> Apply Online</a></li><li><a href="student-login.html"><i class="fa-solid fa-angle-right"></i> Student Login</a></li><li><a href="admin-login.html"><i class="fa-solid fa-angle-right"></i> Admin Login</a></li><li><a href="application-status.html"><i class="fa-solid fa-angle-right"></i> Track Application</a></li><li><a href="campus.html"><i class="fa-solid fa-angle-right"></i> Campus Tour</a></li>
+      </ul></div>
+      <div class="footer-news"><h4>Admission Updates</h4><p style="color:#a7b3d0;font-size:.9rem;margin-bottom:14px">Get 2026 deadlines, exam dates &amp; results straight to your inbox.</p>
+        <input type="email" placeholder="Your email address" id="footer-email" />
+        <button class="btn btn-primary btn-block" onclick="document.getElementById('footer-email').value ? toast('Subscribed! Check your inbox for updates.','success') : toast('Please enter an email first.','warn')"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bottom flex-between"><span>© 2026 Universe University. All rights reserved.</span><span>Admissions Helpline: <a href="tel:+911800112233" style="color:#a78bfa">1800-112-233</a></span></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img class="lb-img" src="" alt="Preview" /><button class="lb-close"><i class="fa-solid fa-xmark"></i></button></div>
+<script src="js/main.js"></script>
+<script>
+function sendMessage(e) {
+  e.preventDefault();
+  const name = document.getElementById("msg-name").value.trim();
+  if (name) toast("Message sent, " + name.split(" ")[0] + "! Our team will reach out within 24 hours.", "success");
+  else toast("Please fill in your name.", "warn");
+  return false;
+}
+</script>
+</body>
+</html>

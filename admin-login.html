@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-blob blob-2"></div><div class="bg-blob blob-4"></div>
+  <div class="mesh"></div>
+</div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<div class="auth-shell">
+  <aside class="auth-showcase" style="background:linear-gradient(150deg,#0b1120 0%,#1a1140 45%,#7c3aed 100%)">
+    <div class="as-inner">
+      <a href="index.html" class="brand">
+        <img src="images/Stackly_logo.png" alt="Logo" style="background:#fff;border-radius:12px;padding:4px;width:48px;height:48px" />
+        <div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div>
+      </a>
+      <h2 data-reveal="left">Control Room for<br/>Admission Operations</h2>
+      <p data-reveal="left" style="transition-delay:.1s">Approve applications, verify documents, manage departments and monitor the entire admission cycle from one place.</p>
+      <div class="as-points">
+        <div class="as-point" data-reveal="up-fast"><i class="fa-solid fa-user-check"></i><div><b>Admission Approvals</b><span>Streamlined two-step review pipeline</span></div></div>
+        <div class="as-point" data-reveal="up-fast" style="transition-delay:.08s"><i class="fa-solid fa-file-shield"></i><div><b>Document Verification</b><span>Verify certificates with audit trail</span></div></div>
+        <div class="as-point" data-reveal="up-fast" style="transition-delay:.16s"><i class="fa-solid fa-chart-line"></i><div><b>Live Analytics &amp; Reports</b><span>Export PDF / Excel in one click</span></div></div>
+      </div>
+    </div>
+    <div class="as-art" data-reveal="zoom" style="display:flex;gap:22px;align-items:center;justify-content:center">
+      <img src="images/graduation-cap.svg" alt="Graduation" style="width:190px" />
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-card" data-reveal="right">
+      <div class="auth-topbar"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>
+      <div class="auth-logo-mobile"><img src="images/Stackly_logo.png" alt="Logo" /></div>
+      <div class="auth-head">
+        <h1>Admin <span class="grad-text">Login</span></h1>
+        <p>Restricted access — authorized personnel only</p>
+      </div>
+      <form data-login-form="admin" novalidate>
+        <div class="float-field">
+          <input type="email" name="email" placeholder=" " data-rule="email" />
+          <label>Admin Email</label><i class="fa-solid fa-shield-halved ff-ico"></i>
+          <div class="msg"></div>
+        </div>
+        <div class="float-field">
+          <input type="password" name="password" placeholder=" " data-rule="password" />
+          <label>Password</label>
+          <i class="fa-solid fa-eye eye ff-ico"></i>
+          <div class="msg"></div>
+        </div>
+        <div class="flex-between" style="margin:4px 0 18px;font-size:.88rem">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--muted)">
+            <input type="checkbox" name="remember" style="accent-color:#7c3aed;width:16px;height:16px" /> Keep me signed in
+          </label>
+          <a href="404.html" style="color:var(--purple);font-weight:700">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block btn-magnetic"><i class="fa-solid fa-key"></i> Secure Login</button>
+      </form>
+      <div class="or-divider">secure access</div>
+      <div class="demo-box" hidden style="text-align:center"><b>Demo credentials</b><br/>Email: <code>admin@universe.edu</code> &nbsp;·&nbsp; Password: <code>admin123</code></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

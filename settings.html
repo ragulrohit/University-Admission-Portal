@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Settings</h2><p>Account, notifications &amp; preferences</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a></div>
+  </header>
+
+  <main class="content">
+    <div style="max-width:820px;margin-inline:auto">
+
+      <!-- Toggle switch style -->
+      <style>
+        .switch { position: relative; width: 52px; height: 28px; flex: none; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .switch .slider { position: absolute; inset: 0; background: #d5dcf5; border-radius: 30px; transition: .35s var(--ease); cursor: pointer; }
+        .switch .slider::before { content:""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .35s var(--ease-bounce); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .switch input:checked + .slider { background: var(--grad-primary); }
+        .switch input:checked + .slider::before { transform: translateX(24px); }
+        .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; border-bottom: 1px dashed #e6eafc; }
+        .setting-row:last-child { border-bottom: none; }
+        .setting-row b { display: block; font-size: .95rem; color: var(--ink); }
+        .setting-row span { font-size: .8rem; color: var(--muted); }
+      </style>
+
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-bell" style="color:var(--orange)"></i> Notifications</h3></div>
+        <div class="panel-body">
+          <div class="setting-row"><div><b>Application status updates</b><span>SMS + Email + Push</span></div><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div><b>Exam &amp; result alerts</b><span>Important exam notifications</span></div><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div><b>Fee reminders</b><span>Before payment deadlines</span></div><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div><b>Newsletter &amp; events</b><span>Weekly campus digest</span></div><label class="switch"><input type="checkbox" /><span class="slider"></span></label></div>
+        </div>
+      </div>
+
+      <div class="panel mt-24" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-user-shield" style="color:var(--purple)"></i> Privacy &amp; Security</h3></div>
+        <div class="panel-body">
+          <div class="setting-row"><div><b>Two-factor authentication</b><span>Extra security via OTP on login</span></div><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div><b>Login alerts</b><span>Notify on every new device login</span></div><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div><b>Active sessions</b><span>2 devices currently logged in</span></div><button class="btn btn-sm btn-ghost" onclick="toast('All other sessions terminated','success')">Manage</button></div>
+        </div>
+      </div>
+
+      <div class="panel mt-24" data-reveal>
+        <div class="panel-head"><h3><i class="fa-solid fa-circle-half-stroke" style="color:var(--cyan-deep)"></i> Appearance</h3></div>
+        <div class="panel-body">
+          <div class="setting-row"><div><b>Theme</b><span>Dark or light interface</span></div><button class="btn btn-sm btn-primary" data-theme-toggle><i class="fa-solid fa-moon"></i> Toggle Theme</button></div>
+          <div class="setting-row"><div><b>Language</b><span>Portal interface language</span></div>
+            <select style="padding:10px 14px;border-radius:10px;border:1.5px solid #dbe2f7;font-weight:700"><option>English</option><option>हिन्दी</option><option>தமிழ்</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-24" data-reveal>
+        <div class="panel-head"><h3><i class="fa-solid fa-triangle-exclamation" style="color:#e11d48"></i> Danger Zone</h3></div>
+        <div class="panel-body">
+          <div class="setting-row"><div><b>Delete account</b><span>Permanently remove account &amp; application</span></div><button class="btn btn-sm" style="background:rgba(244,63,94,.12);color:#e11d48;border:1px solid rgba(244,63,94,.4)" onclick="toast('Account deletion requested — confirm via email','warn')"><i class="fa-solid fa-trash"></i> Delete</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

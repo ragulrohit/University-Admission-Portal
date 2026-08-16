@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Application Status | University Admission Portal</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-1"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span>Admission Portal</span></div></a>
+  <nav class="side-nav">
+    <a href="student-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a>
+    <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Admission Form</a>
+    <a href="certificates.html"><i class="fa-solid fa-folder-open"></i> Upload Certificates</a>
+    <a href="fee-payment.html"><i class="fa-solid fa-wallet"></i> Fee Payment</a>
+    <a href="application-status.html" class="active"><i class="fa-solid fa-diagram-project"></i> Application Status</a>
+    <a href="hall-ticket.html"><i class="fa-solid fa-ticket"></i> Hall Ticket</a>
+    <a href="results.html"><i class="fa-solid fa-ranking-star"></i> Results</a>
+    <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="sn-badge">3</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Application Status</h2><p>Track UNV-2026-045812</p></div>
+    <div class="tb-actions"><button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button><a href="notifications.html" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot">3</span></a></div>
+  </header>
+
+  <main class="content">
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:22px;max-width:1080px;margin-inline:auto">
+
+      <!-- Status card + timeline -->
+      <div>
+        <div class="glass-card card-glow" style="padding:26px;margin-bottom:22px" data-reveal="zoom">
+          <div class="flex-between" style="gap:14px;flex-wrap:wrap">
+            <div class="flex" style="gap:14px">
+              <img src="https://ui-avatars.com/api/?name=Arjun+Sharma&background=7c3aed&color=fff&size=128" alt="Student" style="width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow-md)" />
+              <div><h3 style="font-size:1.2rem" data-user-name>Student</h3><p class="text-sm">B.Tech Computer Science · Main Campus</p><p class="text-xs text-muted">Application ID: UNV-2026-045812</p></div>
+            </div>
+            <div style="text-align:right">
+              <span class="status st-review"><span></span> Under Review</span>
+              <div class="text-xs text-muted mt-16">Last updated: 3 min ago</div>
+            </div>
+          </div>
+          <div class="progress mt-24"><div class="bar" style="width:64%"></div></div>
+          <div class="flex-between mt-16 text-sm"><span class="text-muted">64% completed</span><span class="chip chip-cyan"><i class="fa-solid fa-bolt"></i> On track</span></div>
+        </div>
+
+        <div class="panel" data-reveal="left">
+          <div class="panel-head"><h3><i class="fa-solid fa-route" style="color:var(--purple)"></i> Application Journey</h3><span class="chip chip-green">Live</span></div>
+          <div class="panel-body">
+            <div class="timeline">
+              <div class="tl-item done"><span class="tl-time">Feb 02 · 11:20 AM</span><h5>Submitted</h5><p>Application received · payment of ₹2,500 confirmed</p></div>
+              <div class="tl-item done"><span class="tl-time">Feb 05 · 09:00 AM</span><h5>Verified</h5><p>10th &amp; 12th marksheets verified by admissions cell</p></div>
+              <div class="tl-item current"><span class="tl-time">Now</span><h5>Under Review</h5><p>Department panel reviewing — expected completion in 3–5 days</p></div>
+              <div class="tl-item"><span class="tl-time">Pending</span><h5>Approved</h5><p>Approval by Dean Admissions</p></div>
+              <div class="tl-item"><span class="tl-time">Pending</span><h5>Admission Confirmed</h5><p>Seat allocation + admission letter download</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remarks + letter -->
+      <div>
+        <div class="panel" data-reveal="right">
+          <div class="panel-head"><h3><i class="fa-solid fa-comment-dots" style="color:var(--orange)"></i> Remarks</h3></div>
+          <div class="panel-body">
+            <div class="list-row"><span class="lr-ico w-purple"><i class="fa-solid fa-circle-check"></i></span><div><b>Documents verified</b><span>Admissions Cell · Feb 05</span></div></div>
+            <div class="list-row"><span class="lr-ico w-blue"><i class="fa-solid fa-circle-info"></i></span><div><b>Community certificate pending</b><span>Please upload OBC certificate</span></div><span class="chip chip-orange" style="margin-left:auto">Action</span></div>
+            <div class="list-row"><span class="lr-ico w-cyan"><i class="fa-solid fa-circle-info"></i></span><div><b>Sports quota verified</b><span>Swimming · National level</span></div></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-triangle-exclamation"></i></span><div><b>Hostel allocation in Round 2</b><span>Apply before Mar 25</span></div></div>
+          </div>
+        </div>
+
+        <div class="panel mt-24" data-reveal="right" style="transition-delay:.08s">
+          <div class="panel-head"><h3><i class="fa-solid fa-file-circle-check" style="color:var(--green,#10b981)"></i> Documents</h3></div>
+          <div class="panel-body">
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>10th Marksheet</b><span>Verified ✓</span></div><span class="chip chip-green" style="margin-left:auto">✓</span></div>
+            <div class="list-row"><span class="lr-ico w-green" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fa-solid fa-file-pdf"></i></span><div><b>12th Marksheet</b><span>Verified ✓</span></div><span class="chip chip-green" style="margin-left:auto">✓</span></div>
+            <div class="list-row"><span class="lr-ico w-orange"><i class="fa-solid fa-file-circle-xmark"></i></span><div><b>Community Certificate</b><span>Pending upload</span></div><a href="certificates.html" class="btn btn-sm btn-primary">Upload</a></div>
+          </div>
+        </div>
+
+        <div class="glass-card card-glow" style="padding:24px;margin-top:22px;text-align:center;background:linear-gradient(120deg, rgba(29,63,216,.9), rgba(124,58,237,.9));border:none" data-reveal="zoom">
+          <i class="fa-solid fa-scroll" style="color:#ffd8a8;font-size:2rem"></i>
+          <h3 style="color:#fff;margin:10px 0 6px">Admission Letter</h3>
+          <p style="color:rgba(255,255,255,.85);font-size:.86rem;margin-bottom:16px">Available after approval — usually within 5 working days.</p>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)" onclick="toast('Admission letter not yet available. Check back soon.','warn')"><i class="fa-solid fa-download"></i> Download Letter</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

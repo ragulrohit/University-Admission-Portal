@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports &amp; Analytics | Admin Console</title>
+<link rel="icon" href="images/Stackly_logo.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"><div class="bg-blob blob-3"></div><div class="bg-blob blob-4"></div><div class="mesh"></div></div>
+<canvas id="particles"></canvas>
+<div class="page-transition" id="page-transition"></div>
+
+<aside class="sidebar" style="background:linear-gradient(180deg, #0b1120, #1a1140 55%, #3b0764)">
+  <a href="index.html" class="brand"><img src="images/Stackly_logo.png" alt="Logo" /><div class="brand-name">UNIVERSE<br/><span style="color:#c4b5fd">Admin Console</span></div></a>
+  <nav class="side-nav">
+    <a href="admin-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="admin-students.html"><i class="fa-solid fa-users"></i> Student Management</a>
+    <a href="admin-approvals.html"><i class="fa-solid fa-user-check"></i> Admission Approvals <span class="sn-badge">12</span></a>
+    <a href="admin-documents.html"><i class="fa-solid fa-file-shield"></i> Document Verification <span class="sn-badge">5</span></a>
+    <a href="admin-fees.html"><i class="fa-solid fa-money-check-dollar"></i> Fee Verification</a>
+    <a href="admin-departments.html"><i class="fa-solid fa-building-columns"></i> Department Management</a>
+    <a href="admin-reports.html" class="active"><i class="fa-solid fa-chart-line"></i> Reports &amp; Analytics</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="side-foot"><a href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger sidebar-ham"><span></span><span></span><span></span></button>
+    <div class="tb-title"><h2>Reports &amp; Analytics</h2><p>Admission cycle 2026 · Generated live</p></div>
+    <div class="tb-actions">
+      <button class="icon-btn" data-theme-toggle><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-sm btn-primary" onclick="exportPDF('admission-report-2026')"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="widgets">
+      <div class="widget" data-reveal="up-fast"><div class="w-ico w-blue"><i class="fa-solid fa-chart-pie"></i></div><div class="w-value"><span data-count="45">0</span>%</div><div class="w-label">Male Applicants</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.06s"><div class="w-ico w-purple"><i class="fa-solid fa-chart-pie"></i></div><div class="w-value"><span data-count="52">0</span>%</div><div class="w-label">Female Applicants</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.12s"><div class="w-ico w-cyan"><i class="fa-solid fa-earth-asia"></i></div><div class="w-value"><span data-count="18">0</span></div><div class="w-label">States Covered</div></div>
+      <div class="widget" data-reveal="up-fast" style="transition-delay:.18s"><div class="w-ico w-orange"><i class="fa-solid fa-graduation-cap"></i></div><div class="w-value"><span data-count="342">0</span></div><div class="w-label">Confirmed Seats</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel" data-reveal="left">
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--royal)"></i> Applications by Category</h3></div>
+        <div class="panel-body">
+          <div class="hbar"><span class="hb-label">General</span><div class="progress sm"><div class="bar" style="width:38%"></div></div><span class="hb-val">38%</span></div>
+          <div class="hbar"><span class="hb-label">OBC</span><div class="progress sm"><div class="bar" style="width:29%"></div></div><span class="hb-val">29%</span></div>
+          <div class="hbar"><span class="hb-label">SC</span><div class="progress sm"><div class="bar cyan" style="width:16%"></div></div><span class="hb-val">16%</span></div>
+          <div class="hbar"><span class="hb-label">ST</span><div class="progress sm"><div class="bar warm" style="width:6%"></div></div><span class="hb-val">6%</span></div>
+          <div class="hbar"><span class="hb-label">EWS</span><div class="progress sm"><div class="bar green" style="width:11%"></div></div><span class="hb-val">11%</span></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="panel-head"><h3><i class="fa-solid fa-chart-line" style="color:var(--purple)"></i> Weekly Applications</h3></div>
+        <div class="panel-body">
+          <div class="bar-chart" data-bars>
+            <div class="bar-col"><span class="bar-val" data-bar="40" data-count="410">0</span><div class="bar"></div><span class="bar-label">W1</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="62" data-count="650">0</span><div class="bar"></div><span class="bar-label">W2</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="55" data-count="570">0</span><div class="bar"></div><span class="bar-label">W3</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="78" data-count="810">0</span><div class="bar"></div><span class="bar-label">W4</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="92" data-count="960">0</span><div class="bar"></div><span class="bar-label">W5</span></div>
+            <div class="bar-col"><span class="bar-val" data-bar="100" data-count="1050">0</span><div class="bar"></div><span class="bar-label">W6</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-reveal>
+      <div class="panel-head"><h3><i class="fa-solid fa-file-export" style="color:var(--cyan-deep)"></i> Generated Reports</h3>
+        <div class="flex" style="gap:8px">
+          <button class="btn btn-sm btn-glass" onclick="exportCSV('report-table','reports')"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-primary" onclick="exportPDF('reports')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="report-table">
+          <thead><tr><th>Report</th><th>Period</th><th>Rows</th><th>Generated</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Application Summary 2026</b></td><td>Full cycle</td><td>12,710</td><td>Mar 13</td><td><span class="chip chip-green">Ready</span></td></tr>
+            <tr><td><b>Category-Wise Breakup</b></td><td>Feb – Mar</td><td>45</td><td>Mar 12</td><td><span class="chip chip-green">Ready</span></td></tr>
+            <tr><td><b>Fee Collection Report</b></td><td>Q1 2026</td><td>1,580</td><td>Mar 11</td><td><span class="chip chip-green">Ready</span></td></tr>
+            <tr><td><b>Document Verification Log</b></td><td>Mar 10</td><td>312</td><td>Mar 10</td><td><span class="chip chip-orange">Queued</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

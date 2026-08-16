@@ -1,0 +1,55 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#1D3FD8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="tasselGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="bookGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9EDFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- glow -->
+  <ellipse cx="200" cy="360" rx="130" ry="18" fill="#1D3FD8" opacity="0.18"/>
+
+  <!-- open book base -->
+  <path d="M90 250 C90 228 112 214 200 214 C288 214 310 228 310 250 C310 272 288 286 200 286 C112 286 90 272 90 250 Z" fill="url(#bookGrad)" stroke="#C7D2FE" stroke-width="3"/>
+  <path d="M90 250 C90 236 138 224 200 224 C262 224 310 236 310 250" fill="none" stroke="#C7D2FE" stroke-width="2" opacity="0.7"/>
+  <path d="M90 250 L90 278 C90 292 138 304 200 304 C262 304 310 292 310 278 L310 250" fill="#F4F7FF" stroke="#C7D2FE" stroke-width="2"/>
+
+  <!-- page lines -->
+  <path d="M200 224 L200 300" stroke="#C7D2FE" stroke-width="2"/>
+  <path d="M120 258 L170 258 M120 268 L160 268" stroke="#D8E0F8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M230 258 L280 258 M240 268 L280 268" stroke="#D8E0F8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- mortarboard -->
+  <path d="M66 196 L200 142 L334 196 L200 250 Z" fill="url(#capGrad)"/>
+  <path d="M66 196 L200 250 L334 196" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+  <ellipse cx="200" cy="192" rx="120" ry="16" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+
+  <!-- top board gloss -->
+  <path d="M200 150 L310 191" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- center button -->
+  <circle cx="200" cy="196" r="14" fill="#FFFFFF"/>
+  <circle cx="200" cy="196" r="6" fill="url(#capGrad)"/>
+
+  <!-- tassel -->
+  <path d="M288 180 C296 170 300 162 298 150" stroke="url(#tasselGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="298" cy="144" r="8" fill="url(#tasselGrad)"/>
+  <path d="M292 146 L288 176" stroke="#FB923C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="292" cy="180" r="6" fill="#F43F5E"/>
+
+  <!-- sparkles -->
+  <path d="M120 120 L124 130 L134 134 L124 138 L120 148 L116 138 L106 134 L116 130 Z" fill="#22D3EE" opacity="0.85"/>
+  <path d="M310 90 L313 97 L320 100 L313 103 L310 110 L307 103 L300 100 L307 97 Z" fill="#FB923C" opacity="0.9"/>
+  <circle cx="84" cy="150" r="4" fill="#7C3AED" opacity="0.7"/>
+  <circle cx="330" cy="130" r="5" fill="#1D3FD8" opacity="0.5"/>
+  <path d="M200 40 L204 52 L216 56 L204 60 L200 72 L196 60 L184 56 L196 52 Z" fill="#22D3EE" opacity="0.7"/>
+</svg>
