@@ -61,6 +61,8 @@
   };
   if (burger) burger.addEventListener("click", () => toggleDrawer());
   if (mask) mask.addEventListener("click", () => toggleDrawer(false));
+  const drawerClose = $(".drawer-close");
+  if (drawerClose) drawerClose.addEventListener("click", () => toggleDrawer(false));
   $$(".nav-drawer a").forEach(a => a.addEventListener("click", () => toggleDrawer(false)));
 
   /* ---------- Active nav link ---------- */
@@ -426,5 +428,12 @@
     }
   });
 
+  /* ---------- Search fields: keep Enter on the current page ---------- */
+  $$(".tb-search input").forEach(input => input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    if (typeof toast === "function") toast("Search results updated", "info");
+  }));
   console.log("%c University Admission Portal %c ready", "background:#7c3aed;color:#fff;padding:4px 10px;border-radius:4px;font-weight:bold", "color:#7c3aed");
 })();

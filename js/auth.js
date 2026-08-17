@@ -25,7 +25,7 @@
     confirm: (v, form) => v === form.password.value || "Passwords do not match",
     dob: (v) => (v && new Date(v) < new Date() && new Date(v) > new Date("1900-01-01")) || "Enter a valid DOB",
     pincode: (v) => /^\d{6}$/.test(v) || "6-digit PIN code",
-    required: (v) => (v && v.trim()) || "This field is required"
+    required: (v) => (v && v.trim()) ? true : "This field is required"
   };
 
   const checkField = (input) => {
@@ -39,6 +39,8 @@
     if (value.trim() === "") { ok = false; msg = "This field is required"; }
     else { const r = rule(value, form); if (r !== true) { ok = false; msg = r; } }
     input.classList.toggle("invalid", !ok && input.value !== "");
+    const roleButton = input.matches(".auth-role-select") ? input.parentElement.querySelector(".auth-role-button") : null;
+    if (roleButton) roleButton.classList.toggle("invalid", !ok);
     input.classList.toggle("valid", ok && input.value !== "");
     if (msgEl) {
       msgEl.className = "msg " + (ok ? "ok" : "err");
@@ -49,12 +51,12 @@
 
   document.addEventListener("input", (e) => {
     const t = e.target;
-    if (t.matches("input[data-rule], select[data-rule], textarea[data-rule]")) checkField(t);
+    if (!t.closest("[data-login-form]") && t.matches("input[data-rule], select[data-rule], textarea[data-rule]")) checkField(t);
     if (t.dataset.rule === "password") renderStrength(t.value);
     if (t.dataset.rule === "password" && document.querySelector('[data-rule="confirm"]')) checkField(document.querySelector('[data-rule="confirm"]'));
   });
   document.addEventListener("blur", (e) => {
-    if (e.target.matches("input[data-rule], select[data-rule]")) checkField(e.target);
+    if (!e.target.closest("[data-login-form]") && e.target.matches("input[data-rule], select[data-rule]")) checkField(e.target);
   }, true);
 
   /* ---------- Password strength meter ---------- */
@@ -134,15 +136,89 @@
     if (otp) initOtp(otp);
   });
 
+  /* ---------- Viewport-safe role dropdown ---------- */
+  document.querySelectorAll(".auth-role-select").forEach(select => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "auth-role-button";
+    button.setAttribute("aria-haspopup", "listbox");
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = select.options[select.selectedIndex]?.textContent || "Select Role";
+    select.classList.add("native-hidden");
+    select.parentElement.insertBefore(button, select);
+    const menu = document.createElement("div");
+    menu.className = "auth-role-menu";
+    menu.setAttribute("role", "listbox");
+    Array.from(select.options).filter(option => !option.disabled).forEach(option => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "auth-role-option";
+      item.textContent = option.textContent;
+      item.setAttribute("role", "option");
+      item.addEventListener("click", () => {
+        select.value = option.value;
+        button.textContent = option.textContent;
+        button.classList.add("selected");
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        checkField(select);
+        closeMenu();
+      });
+      menu.appendChild(item);
+    });
+    document.body.appendChild(menu);
+    const positionMenu = () => {
+      const rect = button.getBoundingClientRect();
+      const gap = 6;
+      const width = Math.min(rect.width, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+      const roomBelow = window.innerHeight - rect.bottom - gap - 12;
+      const roomAbove = rect.top - gap - 12;
+      const openAbove = roomBelow < 180 && roomAbove > roomBelow;
+      menu.style.width = width + "px";
+      menu.style.left = left + "px";
+      menu.style.maxHeight = Math.max(120, Math.min(240, openAbove ? roomAbove : roomBelow)) + "px";
+      menu.style.top = (openAbove ? Math.max(12, rect.top - Math.min(240, roomAbove) - gap) : rect.bottom + gap) + "px";
+    };
+    const closeMenu = () => {
+      menu.classList.remove("open");
+      button.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+    };
+    button.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("open");
+      button.classList.toggle("open", isOpen);
+      button.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) positionMenu();
+    });
+    document.addEventListener("click", e => {
+      if (!button.contains(e.target) && !menu.contains(e.target)) closeMenu();
+    });
+    window.addEventListener("resize", () => { if (menu.classList.contains("open")) positionMenu(); });
+    window.addEventListener("scroll", () => { if (menu.classList.contains("open")) positionMenu(); }, { passive: true });
+  });
+  window.checkRequiredField = (input) => {
+    const ok = String(input?.value || "").trim() !== "";
+    input?.classList.toggle("invalid", !ok);
+    const msgEl = input?.closest(".float-field, .field")?.querySelector(".msg");
+    if (msgEl) {
+      msgEl.className = "msg " + (ok ? "" : "err");
+      msgEl.innerHTML = ok ? "" : '<i class="fa-solid fa-circle-exclamation"></i> This field is required';
+    }
+    const roleButton = input?.matches(".auth-role-select") ? input.parentElement.querySelector(".auth-role-button") : null;
+    if (roleButton) roleButton.classList.toggle("invalid", !ok);
+    return ok;
+  };
   /* ---------- Login submit ---------- */
   const loginForms = document.querySelectorAll("[data-login-form]");
   loginForms.forEach(f => f.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = f.querySelector('[name="email"]');
     const pw = f.querySelector('[name="password"]');
-    const role = f.querySelector('[name="role"]')?.value || f.dataset.loginForm;
-    const emailOk = checkField(email), pwOk = checkField(pw);
-    if (!emailOk || !pwOk) { toast("Please fix the highlighted fields", "error"); return; }
+    const roleField = f.querySelector('[name="role"]');
+    const role = roleField?.value || f.dataset.loginForm;
+    const fields = Array.from(f.querySelectorAll("[data-rule]"));
+    const allOk = fields.every(field => checkRequiredField(field));
+    if (!allOk) { toast("Please complete all required fields", "error"); return; }
     const remember = f.querySelector('[name="remember"]')?.checked;
     const btn = f.querySelector("button[type=submit]");
     btn.disabled = true;

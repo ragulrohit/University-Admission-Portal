@@ -49,12 +49,12 @@
         <label>Phone Number</label><i class="fa-solid fa-phone ff-ico"></i><div class="msg"></div>
       </div>
       <div class="float-field">
-        <select name="role" required data-rule="required">
+        <select class="auth-role-select" name="role" required data-rule="required">
           <option value="" selected disabled>Select Role</option>
           <option value="student">Student</option>
           <option value="admin">Admin</option>
         </select>
-        <label>Role</label><i class="fa-solid fa-user-tag ff-ico"></i><div class="msg"></div>
+        <label>Role <span class="req">*</span></label><i class="fa-solid fa-user-tag ff-ico"></i><div class="msg"></div>
       </div>
       <div class="float-field">
         <input type="password" name="password" placeholder=" " required data-rule="password" />
@@ -84,13 +84,7 @@
   createForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = [...createForm.querySelectorAll('[data-rule]')];
-    let valid = true;
-    fields.forEach(field => {
-      const value = field.value.trim();
-      const match = field.name === 'confirm' ? value === createForm.password.value : value !== '';
-      field.classList.toggle('invalid', !match);
-      if (!match) valid = false;
-    });
+    const valid = fields.every(field => checkRequiredField(field));
     if (!valid) { toast('Please fill all fields correctly', 'warn'); return; }
     toast('Account details saved. Please login to continue.', 'success');
     setTimeout(() => { window.location.href = 'student-login.html'; }, 700);

@@ -18,7 +18,10 @@
 .profile-initials { background: linear-gradient(135deg,#1d3fd8,#7c3aed); color: #fff; font-weight: 800; font-size: .9rem; }
 .hall-profile-initials { width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; border: 4px solid #eef1fb; box-shadow: var(--shadow-md); font-size: 2.2rem; }
 .hall-stackly-logo { filter: hue-rotate(150deg) saturate(1.55) brightness(1.45) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
-.side-nav { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 4px; }
+.side-nav { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.55) transparent; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.side-nav::-webkit-scrollbar { width: 5px; }
+.side-nav::-webkit-scrollbar-track { background: transparent; }
+.side-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 10px; }
 .side-nav a {
   display: flex; align-items: center; gap: 13px; padding: 12px 14px; border-radius: 12px;
   font-weight: 600; font-size: .92rem; color: rgba(255,255,255,.78); transition: .3s var(--ease); position: relative;
@@ -247,6 +250,11 @@ body.dark .bar-chart .bar-col .bar-label { color: #94a3b8; }
   .main .grid[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 900px) {
+  .sidebar { height: 100dvh; max-height: 100dvh; }
+  .sidebar .side-nav { overflow-y: scroll; scrollbar-width: auto; scrollbar-color: rgba(255,255,255,.65) rgba(255,255,255,.08); padding-right: 4px; }
+  .sidebar .side-nav::-webkit-scrollbar { width: 8px; }
+  .sidebar .side-nav::-webkit-scrollbar-track { background: rgba(255,255,255,.08); border-radius: 10px; }
+  .sidebar .side-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.65); border-radius: 10px; }
   .sidebar { transform: translateX(-110%); }
   .sidebar.open { transform: translateX(0); box-shadow: 30px 0 80px rgba(0,0,0,.3); }
   .main { margin-left: 0; width: 100%; min-width: 0; overflow-x: hidden; }

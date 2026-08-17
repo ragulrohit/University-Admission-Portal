@@ -383,6 +383,9 @@ p { color: var(--muted); }
   transform: translateX(110%); transition: transform .5s var(--ease); display: flex; flex-direction: column; gap: 6px;
 }
 .nav-drawer.open { transform: translateX(0); }
+.drawer-close { position: absolute; top: 18px; right: 18px; z-index: 3; width: 44px; height: 44px; display: grid !important; place-items: center; appearance: none; border: 1px solid rgba(124,58,237,.2); border-radius: 50%; background: #fff; color: var(--royal); font-size: 1.25rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 22px rgba(11,17,32,.14); transition: .3s var(--ease); }
+.drawer-close:hover, .drawer-close:focus-visible { background: var(--grad-primary); color: #fff; transform: rotate(90deg); outline: none; }
+.drawer-close i { pointer-events: none; }
 .nav-drawer a { padding: 13px 16px; border-radius: 12px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 12px; transition: .3s; }
 .nav-drawer a:hover, .nav-drawer a.active { background: var(--grad-glow); color: var(--purple); transform: translateX(6px); }
 .nav-drawer a i { width: 24px; text-align: center; color: var(--royal); }
@@ -511,6 +514,7 @@ p { color: var(--muted); }
 .campus-media .cm-cap p { color: rgba(255,255,255,.8); font-size: .86rem; }
 .campus-facilities { gap: 30px !important; }
 .facilities-section { margin-top: 36px; }
+.campus-preview-grid { grid-template-columns: 1.2fr .8fr; }
 .amenity-chip { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: var(--r-md); background: var(--glass); border: 1px solid var(--border-glass); box-shadow: var(--shadow-sm); font-weight: 700; color: var(--ink); font-size: .9rem; transition: .35s var(--ease); }
 .amenity-chip i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--grad-primary); font-size: 1rem; }
 .amenity-chip:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
@@ -708,6 +712,7 @@ p { color: var(--muted); }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
+  .campus-preview-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
   .hero { padding-top: var(--header-h); }
   .float-card { transform: scale(.85); }

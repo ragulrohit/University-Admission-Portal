@@ -50,12 +50,12 @@
 
       <form data-login-form="student" novalidate>
         <div class="float-field">
-          <select name="role" data-rule="required" required>
+          <select class="auth-role-select" name="role" data-rule="required" required>
             <option value="" selected disabled>Select Role</option>
             <option value="student">Student</option>
             <option value="admin">Admin</option>
           </select>
-          <label>Role</label>
+          <label>Role <span class="req">*</span></label>
           <i class="fa-solid fa-user-tag ff-ico"></i>
           <div class="msg"></div>
         </div>

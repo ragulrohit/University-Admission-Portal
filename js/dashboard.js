@@ -104,6 +104,13 @@
     });
   };
 
+  window.filterDashboard = function (input) {
+    const q = input.value.trim().toLowerCase();
+    const items = $$(".content .widget, .content .panel, .content a.glass-card");
+    items.forEach(item => {
+      item.style.display = !q || item.textContent.toLowerCase().includes(q) ? "" : "none";
+    });
+  };
   /* ---------- Pagination ---------- */
   window.paginate = function (btn) {
     const wrap = btn.closest("[data-pagination]");
