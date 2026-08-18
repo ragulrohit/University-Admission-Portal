@@ -420,6 +420,72 @@
     });
   });
 
+  /* ---------- Viewport-safe Settings language dropdown ---------- */
+  document.querySelectorAll("select.settings-language-select").forEach(select => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "settings-language-button";
+    button.setAttribute("aria-haspopup", "listbox");
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = select.options[select.selectedIndex]?.textContent || "English";
+    select.classList.add("native-hidden");
+    select.parentNode.insertBefore(button, select);
+
+    const menu = document.createElement("div");
+    menu.className = "settings-language-menu";
+    menu.setAttribute("role", "listbox");
+    Array.from(select.options).forEach(option => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "settings-language-option";
+      item.textContent = option.textContent;
+      item.setAttribute("role", "option");
+      item.addEventListener("click", () => {
+        select.value = option.value;
+        button.textContent = option.textContent;
+        menu.classList.remove("open");
+        button.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+      });
+      menu.appendChild(item);
+    });
+    document.body.appendChild(menu);
+
+    const positionMenu = () => {
+      const rect = button.getBoundingClientRect();
+      const gap = 6;
+      const padding = 12;
+      const width = Math.min(rect.width, window.innerWidth - padding * 2);
+      const roomBelow = Math.max(0, window.innerHeight - rect.bottom - gap - padding);
+      const roomAbove = Math.max(0, rect.top - gap - padding);
+      const maxHeight = Math.max(120, Math.min(220, Math.max(roomBelow, roomAbove)));
+      menu.style.width = width + "px";
+      menu.style.left = Math.max(padding, Math.min(rect.left, window.innerWidth - width - padding)) + "px";
+      menu.style.maxHeight = maxHeight + "px";
+      const menuHeight = Math.min(menu.offsetHeight, maxHeight);
+      const openAbove = roomBelow < menuHeight && roomAbove > roomBelow;
+      const top = openAbove ? rect.top - menuHeight - gap : rect.bottom + gap;
+      menu.style.top = Math.max(padding, Math.min(top, window.innerHeight - menuHeight - padding)) + "px";
+    };
+
+    const closeMenu = () => {
+      menu.classList.remove("open");
+      button.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+    };
+    button.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      button.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      if (open) positionMenu();
+    });
+    document.addEventListener("click", e => {
+      if (!button.contains(e.target) && !menu.contains(e.target)) closeMenu();
+    });
+    window.addEventListener("resize", () => { if (menu.classList.contains("open")) positionMenu(); });
+    window.addEventListener("scroll", () => { if (menu.classList.contains("open")) positionMenu(); }, { passive: true });
+  });
+
   document.addEventListener("click", (e) => {
     const social = e.target.closest(".footer-social a");
     if (social) {

@@ -169,15 +169,24 @@
     const positionMenu = () => {
       const rect = button.getBoundingClientRect();
       const gap = 6;
-      const width = Math.min(rect.width, window.innerWidth - 24);
+      const viewportPadding = 12;
+      const width = Math.min(rect.width, window.innerWidth - (viewportPadding * 2));
       const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
-      const roomBelow = window.innerHeight - rect.bottom - gap - 12;
-      const roomAbove = rect.top - gap - 12;
-      const openAbove = roomBelow < 180 && roomAbove > roomBelow;
+      const roomBelow = Math.max(0, window.innerHeight - rect.bottom - gap - viewportPadding);
+      const roomAbove = Math.max(0, rect.top - gap - viewportPadding);
+      const availableHeight = Math.max(120, Math.min(240, Math.max(roomBelow, roomAbove)));
       menu.style.width = width + "px";
       menu.style.left = left + "px";
-      menu.style.maxHeight = Math.max(120, Math.min(240, openAbove ? roomAbove : roomBelow)) + "px";
-      menu.style.top = (openAbove ? Math.max(12, rect.top - Math.min(240, roomAbove) - gap) : rect.bottom + gap) + "px";
+      menu.style.maxHeight = availableHeight + "px";
+
+      // The menu is already visible when this runs, so use its real height.
+      // This prevents a short menu from being positioned as if it were 240px tall.
+      const menuHeight = Math.min(menu.offsetHeight, availableHeight);
+      const openAbove = roomBelow < menuHeight && roomAbove > roomBelow;
+      const top = openAbove
+        ? Math.max(viewportPadding, rect.top - menuHeight - gap)
+        : Math.min(window.innerHeight - menuHeight - viewportPadding, rect.bottom + gap);
+      menu.style.top = Math.max(viewportPadding, top) + "px";
     };
     const closeMenu = () => {
       menu.classList.remove("open");
@@ -197,12 +206,18 @@
     window.addEventListener("scroll", () => { if (menu.classList.contains("open")) positionMenu(); }, { passive: true });
   });
   window.checkRequiredField = (input) => {
-    const ok = String(input?.value || "").trim() !== "";
+    const value = String(input?.value || "");
+    const form = input?.closest("form");
+    const isEmpty = value.trim() === "";
+    const isMismatch = input?.dataset.rule === "confirm"
+      && !isEmpty
+      && value !== String(form?.querySelector('[name="password"]')?.value || "");
+    const ok = !isEmpty && !isMismatch;
     input?.classList.toggle("invalid", !ok);
     const msgEl = input?.closest(".float-field, .field")?.querySelector(".msg");
     if (msgEl) {
       msgEl.className = "msg " + (ok ? "" : "err");
-      msgEl.innerHTML = ok ? "" : '<i class="fa-solid fa-circle-exclamation"></i> This field is required';
+      msgEl.innerHTML = ok ? "" : `<i class="fa-solid fa-circle-exclamation"></i> ${isMismatch ? "Passwords do not match" : "This field is required"}`;
     }
     const roleButton = input?.matches(".auth-role-select") ? input.parentElement.querySelector(".auth-role-button") : null;
     if (roleButton) roleButton.classList.toggle("invalid", !ok);
